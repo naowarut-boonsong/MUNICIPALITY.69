@@ -7,75 +7,83 @@
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
-:root{--primary:#16529a;--primary-dark:#0d3566;--primary-soft:#e8f1fb;--primary-hover:#dcebfa;--accent:#d6aa43;--bg:#f2f6fa;--card:#fff;--text:#1d2b3a;--muted:#5c6e82;--border:#d3e0ee;--radius:16px}
+:root{
+  --primary:#16529a;--primary-dark:#0d3566;--primary-soft:#e8f1fb;--primary-hover:#dcebfa;
+  --accent:#d6aa43;--bg:#f2f6fa;--card:#fff;--text:#1d2b3a;--muted:#5c6e82;--border:#d3e0ee;--radius:16px;
+  --font-scale:1;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Prompt',sans-serif;background:var(--bg);color:var(--text);font-size:16px;transition:.2s}
+body{margin:0;font-family:'Prompt',sans-serif;background:var(--bg);color:var(--text);font-size:calc(16px * var(--font-scale));transition:.2s}
 button,input{font-family:inherit}button{cursor:pointer}
 .header{background:linear-gradient(120deg,var(--primary-dark),var(--primary));color:white;padding:25px 5%}
 .header-content{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
 .brand{display:flex;align-items:center;gap:14px}
 .brand-icon{width:58px;height:58px;border-radius:50%;background:transparent;padding:0;display:grid;place-items:center;overflow:hidden;border:2px solid rgba(255,255,255,.45);box-shadow:0 4px 12px rgba(0,0,0,.22);flex-shrink:0}
 .brand-icon img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;transform:scale(1.32)}
-.brand h1{font-size:20px;margin:0}.brand p{font-size:12px;margin:4px 0 0;opacity:.88}
-.header-label{font-size:12px;letter-spacing:1px;color:#f5dfab}
-.accessibility{max-width:1400px;margin:20px auto 0;padding:0 20px;display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px}
-.accessibility button{border:1px solid var(--border);background:var(--card);color:var(--text);padding:9px 14px;border-radius:9px;font-size:14px;font-weight:500}
+.brand h1{font-size:calc(20px * var(--font-scale));margin:0}.brand p{font-size:calc(12px * var(--font-scale));margin:4px 0 0;opacity:.88}
+.header-label{font-size:calc(12px * var(--font-scale));letter-spacing:1px;color:#f5dfab}
+.accessibility{max-width:1400px;margin:20px auto 0;padding:0 20px;display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px;font-size:calc(14px * var(--font-scale))}
+.accessibility button{border:1px solid var(--border);background:var(--card);color:var(--text);padding:9px 14px;border-radius:9px;font-size:calc(14px * var(--font-scale));font-weight:500}
 .accessibility button:hover,.accessibility button:focus-visible{border-color:var(--primary);outline:2px solid var(--primary);outline-offset:2px}
+.accessibility button.active-font{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-dark);font-weight:600}
 .container{width:min(1400px,94%);margin:25px auto}
 .section-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
-.section-heading h2{margin:0;font-size:25px;color:var(--primary-dark)}
-.section-heading p{color:var(--muted);margin:5px 0;font-size:14px}
-.menu-toggle-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--primary);background:var(--primary);color:#fff;padding:10px 16px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:0 4px 12px rgba(13,53,102,.15)}
+.section-heading h2{margin:0;font-size:calc(25px * var(--font-scale));color:var(--primary-dark)}
+.section-heading p{color:var(--muted);margin:5px 0;font-size:calc(14px * var(--font-scale))}
+.menu-toggle-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--primary);background:var(--primary);color:#fff;padding:10px 16px;border-radius:11px;font-size:calc(14px * var(--font-scale));font-weight:600;box-shadow:0 4px 12px rgba(13,53,102,.15)}
 .menu-toggle-btn:hover,.menu-toggle-btn:focus-visible{background:var(--primary-dark);outline:2px solid var(--accent);outline-offset:2px}
+.ghost-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--bg);color:var(--primary-dark);padding:8px 13px;border-radius:10px;font-size:calc(13px * var(--font-scale));font-weight:500}
+.ghost-btn:hover{border-color:var(--primary);background:var(--primary-soft)}
 .tour-layout{position:relative}
 .sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(13,32,51,.35);z-index:29}
 .sidebar-backdrop.open{display:block}
 .sidebar{display:none;position:fixed;top:0;left:0;width:min(330px,88vw);height:100vh;z-index:30;overflow-y:auto;background:var(--card);border-right:1px solid var(--border);border-radius:0 var(--radius) var(--radius) 0;padding:20px;box-shadow:8px 0 28px rgba(0,0,0,.18)}
 .sidebar.open{display:block}
 .sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
-.sidebar h3{font-size:18px;margin:0}
+.sidebar h3{font-size:calc(18px * var(--font-scale));margin:0}
 .close-sidebar-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);display:grid;place-items:center}
 .close-sidebar-btn:hover{border-color:var(--primary);color:var(--primary-dark)}
 .search-box{position:relative;margin-bottom:14px}.search-box i{position:absolute;left:12px;top:13px;color:var(--muted)}
-.search-box input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:13px}
+.search-box input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:calc(13px * var(--font-scale))}
 .category-group{border:1px solid var(--border);border-radius:12px;background:var(--bg);margin-bottom:10px;overflow:hidden}
-.category-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border:0;background:var(--primary-soft);color:var(--primary-dark);font-size:13px;font-weight:600;text-align:left}
+.category-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border:0;background:var(--primary-soft);color:var(--primary-dark);font-size:calc(13px * var(--font-scale));font-weight:600;text-align:left}
 .category-toggle:hover{background:var(--primary-hover)}
-.category-meta{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--primary)}
+.category-meta{display:inline-flex;align-items:center;gap:8px;font-size:calc(12px * var(--font-scale));color:var(--primary)}
 .category-items{padding:8px;background:var(--card)}
 .category-items[hidden]{display:none}
-.tour-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;margin-bottom:5px;border:1px solid transparent;background:transparent;border-radius:10px;color:var(--text);font-size:14px;transition:.2s}
+.tour-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;margin-bottom:5px;border:1px solid transparent;background:transparent;border-radius:10px;color:var(--text);font-size:calc(14px * var(--font-scale));transition:.2s}
 .tour-btn:last-child{margin-bottom:0}
 .tour-btn:hover{background:var(--primary-soft)}.tour-btn.active{background:var(--primary-hover);border-color:var(--primary);color:var(--primary-dark);font-weight:600}
 .tour-btn:focus-visible{outline:3px solid var(--accent)}.tour-btn i{width:20px;text-align:center}
 .viewer-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;min-width:0}
 .viewer-header{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
 .viewer-header-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.viewer-header h3{font-size:18px;margin:0;color:var(--primary-dark)}.live-label{color:var(--primary);background:var(--primary-soft);padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600}
+.viewer-header h3{font-size:calc(18px * var(--font-scale));margin:0;color:var(--primary-dark)}.live-label{color:var(--primary);background:var(--primary-soft);padding:5px 12px;border-radius:20px;font-size:calc(11px * var(--font-scale));font-weight:600}
 .viewer-area{position:relative;width:100%;height:560px;background:radial-gradient(circle at 50% 35%,#1d589e,#0d2747)}
 #tour-frame{width:100%;height:100%;border:0;display:block}
 .viewer-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:white;padding:30px;gap:12px}
-.viewer-placeholder i{font-size:50px;color:var(--accent)}.viewer-placeholder strong{font-size:18px}.viewer-placeholder p{max-width:520px;color:#e3edf7;font-size:13px;line-height:1.8;margin:0}
-.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(214,170,67,.18);border:1px solid rgba(214,170,67,.55);color:#f9e7b2;padding:5px 12px;border-radius:999px;font-size:12px}
+.viewer-placeholder i{font-size:50px;color:var(--accent)}.viewer-placeholder strong{font-size:calc(18px * var(--font-scale))}.viewer-placeholder p{max-width:520px;color:#e3edf7;font-size:calc(13px * var(--font-scale));line-height:1.8;margin:0}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(214,170,67,.18);border:1px solid rgba(214,170,67,.55);color:#f9e7b2;padding:5px 12px;border-radius:999px;font-size:calc(12px * var(--font-scale))}
 .minimap{position:absolute;top:15px;right:15px;width:190px;height:165px;z-index:5;border:2px solid white;border-radius:12px;overflow:hidden;background:white;box-shadow:0 5px 20px rgba(0,0,0,.25)}
 .minimap img{width:100%;height:100%;object-fit:cover;display:block}
 .map-point{position:absolute;width:24px;height:24px;border-radius:50%;border:2px solid white;background:var(--primary);color:white;font-size:11px;display:grid;place-items:center;transform:translate(-50%,-50%);z-index:2;padding:0}
 .map-point:hover,.map-point:focus-visible{background:var(--accent);color:#122033;outline:2px solid white;outline-offset:2px}
 .map-point.active{background:#e53935;transform:translate(-50%,-50%) scale(1.2)}
 .map-caption{position:absolute;left:0;right:0;bottom:0;padding:5px;text-align:center;background:rgba(0,0,0,.72);color:white;font-size:10px;pointer-events:none}
-.info-card{padding:22px}
-.info-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.info-card h3{margin:0;color:var(--primary-dark);font-size:20px}
-.info-card>p,.info-top>p{margin:0;font-size:14px;color:var(--muted);line-height:1.8}
+.info-card{padding:22px;border-top:1px solid var(--border)}
+.info-card[hidden]{display:none}
+.info-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.info-card h3{margin:0;color:var(--primary-dark);font-size:calc(20px * var(--font-scale))}
+.info-top>p{margin:0;font-size:calc(14px * var(--font-scale));color:var(--muted);line-height:1.8}
 .info-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
 .info-block{background:var(--bg);border:1px solid var(--border);border-radius:13px;padding:15px}
 .info-block.wide{grid-column:1 / -1}
-.info-block h4{font-size:14px;margin:0 0 8px;color:var(--primary-dark);display:flex;align-items:center;gap:8px}
-.info-block p{font-size:13px;line-height:1.75;margin:0;color:var(--text);white-space:pre-line}
+.info-block h4{font-size:calc(14px * var(--font-scale));margin:0 0 8px;color:var(--primary-dark);display:flex;align-items:center;gap:8px}
+.info-block p{font-size:calc(13px * var(--font-scale));line-height:1.75;margin:0;color:var(--text);white-space:pre-line}
 .map-section{margin-top:25px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
-.map-section h3{margin-top:0}.map-section p{color:var(--muted);font-size:13px}
-.map-guide{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
-.note{font-size:12px;line-height:1.7;color:var(--muted);margin-top:12px}
+.map-section h3{margin-top:0;font-size:calc(18px * var(--font-scale))}.map-section p{color:var(--muted);font-size:calc(13px * var(--font-scale))}
+.map-guide{display:flex;flex-wrap:wrap;gap:12px;font-size:calc(12px * var(--font-scale));color:var(--muted)}
+.note{font-size:calc(12px * var(--font-scale));line-height:1.7;color:var(--muted);margin-top:12px}
 body.high-contrast{--bg:#dcebfa;--card:#fff;--text:#071d38;--muted:#123b6d;--border:#0d3566;--primary:#0b4282;--primary-dark:#06254b;--primary-soft:#c7def7;--primary-hover:#b3d3f5}
 body.high-contrast .header{background:linear-gradient(120deg,#06254b,#0b4282);border-bottom:3px solid #59a5ff}
 body.high-contrast .accessibility button{background:#0b4282;color:#fff;border-color:#06254b;font-weight:600}
@@ -83,9 +91,10 @@ body.high-contrast .menu-toggle-btn{background:#06254b;color:#fff;border-color:#
 body.high-contrast .tour-btn.active{background:#0b4282;color:#fff;border-color:#06254b}
 body.high-contrast .viewer-area{background:#071d38}
 body.high-contrast .section-heading h2,body.high-contrast .info-card h3,body.high-contrast .info-block h4{color:#06254b}
-footer{background:var(--primary-dark);color:white;padding:25px;text-align:center;font-size:13px;margin-top:40px}
+footer{background:var(--primary-dark);color:white;padding:28px 5%;text-align:center;font-size:calc(13px * var(--font-scale));margin-top:40px;line-height:1.75}
+.footer-credits{max-width:960px;margin:10px auto 0;opacity:.92;font-size:calc(12.5px * var(--font-scale))}
 @media(max-width:850px){.viewer-area{height:480px}.info-sections{grid-template-columns:1fr}.info-block.wide{grid-column:auto}}
-@media(max-width:550px){.header-content{align-items:flex-start}.brand h1{font-size:16px}.header-label{display:none}.accessibility{justify-content:center}.accessibility button{padding:9px 11px}.section-heading h2{font-size:20px}.viewer-area{height:430px}.minimap{width:125px;height:115px;top:10px;right:10px}.container{width:94%}}
+@media(max-width:550px){.header-content{align-items:flex-start}.brand h1{font-size:calc(16px * var(--font-scale))}.header-label{display:none}.accessibility{justify-content:center}.accessibility button{padding:9px 11px}.section-heading h2{font-size:calc(20px * var(--font-scale))}.viewer-area{height:430px}.minimap{width:125px;height:115px;top:10px;right:10px}.container{width:94%}}
 </style>
 </head>
 <body>
@@ -106,10 +115,10 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
 
 <div class="accessibility">
   <span>ปรับขนาดตัวอักษร</span>
-  <button onclick="changeFont(-1)" aria-label="ลดขนาดตัวอักษร">A-</button>
-  <button onclick="changeFont(0)">ปกติ</button>
-  <button onclick="changeFont(1)" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
-  <button onclick="toggleContrast()" aria-pressed="false" id="contrastBtn">
+  <button type="button" id="fontDecBtn" onclick="changeFont(-1)" aria-label="ลดขนาดตัวอักษร">A-</button>
+  <button type="button" id="fontResetBtn" class="active-font" onclick="changeFont(0)">ปกติ</button>
+  <button type="button" id="fontIncBtn" onclick="changeFont(1)" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+  <button type="button" onclick="toggleContrast()" aria-pressed="false" id="contrastBtn">
     <i class="fa-solid fa-circle-half-stroke"></i> เพิ่มความคมชัด
   </button>
 </div>
@@ -118,7 +127,7 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
   <div class="section-heading">
     <div>
       <h2><i class="fa-solid fa-vr-cardboard"></i> ทัวร์เสมือนจริง 360 องศา เทศบาลเมืองศรีสะเกษ</h2>
-      <p>หน้าหลักสำรวจภาพรวม 360 องศา และคู่มือการใช้ห้องภายในเทศบาล</p>
+      <p>หน้าหลักสำรวจภาพรวม 360 องศา และดูคู่มือการใช้ห้องเมื่อเลือกห้องที่ต้องการ</p>
     </div>
   </div>
 
@@ -155,7 +164,7 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
           <span class="hero-badge"><i class="fa-solid fa-compass"></i> หน้าหลัก 360° เทศบาลเมืองศรีสะเกษ</span>
           <i class="fa-solid fa-panorama"></i>
           <strong>ภาพทัวร์เสมือนจริง 360 องศา</strong>
-          <p>กดปุ่ม "รายชื่อห้อง" เพื่อเปลี่ยนห้อง หรือคลิกหมายเลขบนแผนผังมุมขวาบนเพื่อสำรวจจุดต่าง ๆ</p>
+          <p>กดปุ่ม "รายชื่อห้อง" เพื่อเลือกห้องและเปิดดูข้อมูลการใช้งาน หรือคลิกหมายเลขบนแผนผังมุมขวาบน</p>
         </div>
         <iframe id="tour-frame" title="ภาพทัวร์เสมือนจริง 360 องศา" allowfullscreen allow="fullscreen; gyroscope; accelerometer" loading="lazy" style="display:none"></iframe>
 
@@ -170,10 +179,15 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
         </div>
       </div>
 
-      <div class="info-card">
+      <div class="info-card" id="infoCard" hidden>
         <div class="info-top">
-          <h3 id="info-title">ข้อมูลและคู่มือการใช้ห้อง</h3>
-          <p id="info-description">เลือกห้องจากรายชื่อหรือแผนผังเพื่อดูรายละเอียด</p>
+          <div>
+            <h3 id="info-title">ข้อมูลและคู่มือการใช้ห้อง</h3>
+            <p id="info-description">เลือกห้องจากรายชื่อหรือแผนผังเพื่อดูรายละเอียด</p>
+          </div>
+          <button type="button" class="ghost-btn" onclick="selectScene('overview')">
+            <i class="fa-solid fa-rotate-left"></i> กลับหน้าภาพรวม
+          </button>
         </div>
 
         <div class="info-sections">
@@ -210,7 +224,7 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
     <h3><i class="fa-solid fa-location-crosshairs"></i> วิธีใช้งานระบบ</h3>
     <div class="map-guide">
       <span><i class="fa-solid fa-list-ul"></i> กด "รายชื่อห้อง" เพื่อเปิดเมนูเลือกห้อง</span>
-      <span><i class="fa-solid fa-map"></i> คลิกหมายเลขบนแผนผังเพื่อเปลี่ยนจุดชม</span>
+      <span><i class="fa-solid fa-map"></i> คลิกหมายเลขบนแผนผังเพื่อเปลี่ยนจุดชมและดูข้อมูลห้อง</span>
       <span><i class="fa-solid fa-arrows-rotate"></i> ลากภาพเพื่อหมุนมุมมอง 360°</span>
       <span><i class="fa-solid fa-magnifying-glass-plus"></i> ใช้เมาส์หรือสัมผัสเพื่อซูม</span>
     </div>
@@ -221,6 +235,9 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
 <footer>
   <strong id="footer-office-name">เทศบาลเมืองศรีสะเกษ</strong>
   <p>360° Virtual Tour | Municipal Office</p>
+  <div class="footer-credits">
+    ผู้จัดทำ: นางสาวเนาวรัตน์ บุญส่ง (6612269116) และ นางสาวสุพรรษา โพธิ์เจริญ (6612269115) — สาขาเทคโนโลยีคอมพิวเตอร์และดิจิทัล มหาวิทยาลัยราชภัฏศรีสะเกษ
+  </div>
 </footer>
 
 <script>
@@ -233,13 +250,8 @@ const scenes = [
     id:"overview",
     category:"ภาพรวมเทศบาล",
     name:"ภาพรวม 360° เทศบาลเมืองศรีสะเกษ",
-    description:"หน้าหลักสำหรับเริ่มต้นชมภาพรวม 360 องศาของเทศบาลเมืองศรีสะเกษ และดูแนวทางการใช้งานห้องต่าง ๆ",
-    documents:"บัตรประจำตัวประชาชน (กรณีติดต่อราชการทั่วไป)\nเอกสารประกอบตามเรื่องที่ต้องการติดต่อ",
-    steps:"1. เปิดเมนู \"รายชื่อห้อง\" หรือเลือกหมายเลขบนแผนผัง\n2. ตรวจสอบเอกสารและจุดติดต่อของห้องนั้น ๆ\n3. เข้ารับบริการตามเวลาทำการ",
-    location:"ตำแหน่ง: อาคารสำนักงานเทศบาลเมืองศรีสะเกษ\nเวลาบริการ: จันทร์–ศุกร์ 08.30–16.30 น. (ตรวจสอบประกาศจริง)",
-    contact:"ประชาสัมพันธ์กลาง / จุดรับเรื่องเทศบาลเมืองศรีสะเกษ",
-    usage:"ใช้เป็นจุดเริ่มต้นสำรวจผังอาคารและเลือกห้องที่ตรงกับภารกิจ ก่อนเข้าใช้งานจริง",
-    users:"ประชาชนทั่วไป ผู้มาติดต่อราชการ คณะผู้บริหาร และเจ้าหน้าที่เทศบาล",
+    description:"หน้าหลักสำหรับเริ่มต้นชมภาพรวม 360 องศาของเทศบาลเมืองศรีสะเกษ",
+    documents:"",steps:"",location:"",contact:"",usage:"",users:"",
     thinglinkId:"",
     x:50,y:12,icon:"fa-building-columns"
   },
@@ -344,8 +356,8 @@ const scenes = [
 ];
 
 let currentScene = null;
-let fontLevel = 0;
-const fontSizes = [100,110,120,130,140];
+let fontIndex = 1;
+const fontScales = [0.9, 1, 1.12, 1.24, 1.35];
 const openCategories = {};
 
 function toggleSidebar(forceState){
@@ -466,16 +478,22 @@ function selectScene(sceneId){
   if(!scene)return;
 
   currentScene=scene;
+  const isOverview=scene.id==="overview";
 
   document.getElementById("scene-title").textContent=scene.name;
-  document.getElementById("info-title").textContent=scene.name;
-  document.getElementById("info-description").textContent=scene.description;
-  document.getElementById("info-documents").textContent=scene.documents;
-  document.getElementById("info-steps").textContent=scene.steps;
-  document.getElementById("info-location").textContent=scene.location;
-  document.getElementById("info-contact").textContent=scene.contact;
-  document.getElementById("info-usage").textContent=scene.usage;
-  document.getElementById("info-users").textContent=scene.users;
+  const infoCard=document.getElementById("infoCard");
+  infoCard.hidden=isOverview;
+
+  if(!isOverview){
+    document.getElementById("info-title").textContent=scene.name;
+    document.getElementById("info-description").textContent=scene.description;
+    document.getElementById("info-documents").textContent=scene.documents;
+    document.getElementById("info-steps").textContent=scene.steps;
+    document.getElementById("info-location").textContent=scene.location;
+    document.getElementById("info-contact").textContent=scene.contact;
+    document.getElementById("info-usage").textContent=scene.usage;
+    document.getElementById("info-users").textContent=scene.users;
+  }
 
   const frame=document.getElementById("tour-frame");
   const placeholder=document.getElementById("viewer-placeholder");
@@ -489,8 +507,8 @@ function selectScene(sceneId){
     frame.removeAttribute("src");
     frame.style.display="none";
     placeholder.style.display="flex";
-    placeholder.querySelector("p").textContent=scene.id==="overview"
-      ?"ใส่ ThingLink Scene ID ของภาพรวมเทศบาลเมืองศรีสะเกษในรายการ overview หรือกด \"รายชื่อห้อง\" เพื่อเลือกห้องที่ต้องการชม"
+    placeholder.querySelector("p").textContent=isOverview
+      ?'ใส่ ThingLink Scene ID ของภาพรวมเทศบาลเมืองศรีสะเกษในรายการ overview หรือกด "รายชื่อห้อง" เพื่อเลือกห้องที่ต้องการชม'
       :"จุดนี้ยังไม่ได้กำหนด ThingLink Scene ID กรุณาใส่รหัส Scene จริงในตัวแปร thinglinkId ของรายการนี้";
   }
 
@@ -503,8 +521,11 @@ function selectScene(sceneId){
 }
 
 function changeFont(direction){
-  fontLevel=direction===0?0:Math.max(0,Math.min(4,fontLevel+direction));
-  document.documentElement.style.fontSize=fontSizes[fontLevel]+"%";
+  fontIndex=direction===0?1:Math.max(0,Math.min(fontScales.length-1,fontIndex+direction));
+  document.documentElement.style.setProperty("--font-scale",String(fontScales[fontIndex]));
+  document.getElementById("fontDecBtn").classList.toggle("active-font",fontIndex<1);
+  document.getElementById("fontResetBtn").classList.toggle("active-font",fontIndex===1);
+  document.getElementById("fontIncBtn").classList.toggle("active-font",fontIndex>1);
 }
 
 function toggleContrast(){
