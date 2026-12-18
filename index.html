@@ -1,22 +1,21 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>360° Virtual Tour | อาคารสำนักงานเทศบาล</title>
+<title>360° Virtual Tour | อาคารสำนักงานเทศบาลเมืองศรีสะเกษ</title>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
-:root{--primary:#176b45;--primary-dark:#104d32;--accent:#d6aa43;--bg:#f4f7f5;--card:#fff;--text:#26352d;--muted:#68766e;--border:#dce5df;--radius:16px}
+:root{--primary:#16529a;--primary-dark:#0d3566;--primary-soft:#e8f1fb;--primary-hover:#dcebfa;--accent:#d6aa43;--bg:#f2f6fa;--card:#fff;--text:#1d2b3a;--muted:#5c6e82;--border:#d3e0ee;--radius:16px}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Prompt',sans-serif;background:var(--bg);color:var(--text);font-size:16px;transition:.2s}
 button,input{font-family:inherit}button{cursor:pointer}
 .header{background:linear-gradient(120deg,var(--primary-dark),var(--primary));color:white;padding:25px 5%}
 .header-content{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
 .brand{display:flex;align-items:center;gap:14px}
-.brand-icon{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:25px}
-.brand h1{font-size:20px;margin:0}.brand p{font-size:12px;margin:4px 0 0;opacity:.85}
+.brand-icon{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:25px}
+.brand h1{font-size:20px;margin:0}.brand p{font-size:12px;margin:4px 0 0;opacity:.88}
 .header-label{font-size:12px;letter-spacing:1px;color:#f5dfab}
 .accessibility{max-width:1400px;margin:20px auto 0;padding:0 20px;display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px}
 .accessibility button{border:1px solid var(--border);background:var(--card);color:var(--text);padding:9px 14px;border-radius:9px;font-size:14px;font-weight:500}
@@ -31,21 +30,21 @@ button,input{font-family:inherit}button{cursor:pointer}
 .search-box input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:13px}
 .category-title{font-size:13px;font-weight:600;color:var(--muted);margin:20px 0 9px}
 .tour-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px;margin-bottom:7px;border:1px solid transparent;background:transparent;border-radius:10px;color:var(--text);font-size:14px;transition:.2s}
-.tour-btn:hover{background:#edf5ef}.tour-btn.active{background:#e5f2e9;border-color:var(--primary);color:var(--primary-dark);font-weight:600}
+.tour-btn:hover{background:var(--primary-soft)}.tour-btn.active{background:var(--primary-hover);border-color:var(--primary);color:var(--primary-dark);font-weight:600}
 .tour-btn:focus-visible{outline:3px solid var(--accent)}.tour-btn i{width:20px;text-align:center}
 .viewer-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;min-width:0}
 .viewer-header{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.viewer-header h3{font-size:17px;margin:0}.live-label{color:var(--primary);background:#e5f5e9;padding:5px 10px;border-radius:20px;font-size:11px}
-.viewer-area{position:relative;width:100%;height:560px;background:#18231d}
+.viewer-header h3{font-size:17px;margin:0}.live-label{color:var(--primary);background:var(--primary-soft);padding:5px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.viewer-area{position:relative;width:100%;height:560px;background:#122033}
 #tour-frame{width:100%;height:100%;border:0;display:block}
 .viewer-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:white;padding:30px;gap:12px}
-.viewer-placeholder i{font-size:48px;color:var(--accent)}.viewer-placeholder p{max-width:500px;color:#e5eee8;font-size:13px;line-height:1.8;margin:0}
+.viewer-placeholder i{font-size:48px;color:var(--accent)}.viewer-placeholder p{max-width:500px;color:#e3edf7;font-size:13px;line-height:1.8;margin:0}
 .minimap{position:absolute;top:15px;right:15px;width:190px;height:165px;z-index:5;border:2px solid white;border-radius:12px;overflow:hidden;background:white;box-shadow:0 5px 20px rgba(0,0,0,.25)}
 .minimap img{width:100%;height:100%;object-fit:cover;display:block}
 .map-point{position:absolute;width:24px;height:24px;border-radius:50%;border:2px solid white;background:var(--primary);color:white;font-size:11px;display:grid;place-items:center;transform:translate(-50%,-50%);z-index:2;padding:0}
-.map-point:hover,.map-point:focus-visible{background:var(--accent);color:#17251b;outline:2px solid white;outline-offset:2px}
+.map-point:hover,.map-point:focus-visible{background:var(--accent);color:#122033;outline:2px solid white;outline-offset:2px}
 .map-point.active{background:#e53935;transform:translate(-50%,-50%) scale(1.2)}
-.map-caption{position:absolute;left:0;right:0;bottom:0;padding:5px;text-align:center;background:rgba(0,0,0,.7);color:white;font-size:10px;pointer-events:none}
+.map-caption{position:absolute;left:0;right:0;bottom:0;padding:5px;text-align:center;background:rgba(0,0,0,.72);color:white;font-size:10px;pointer-events:none}
 .info-card{padding:20px;border-top:1px solid var(--border)}
 .info-card h3{margin:0 0 7px;color:var(--primary-dark)}
 .info-card>p{margin:0;font-size:14px;color:var(--muted);line-height:1.8}
@@ -72,7 +71,7 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
     <div class="brand">
       <div class="brand-icon"><i class="fa-solid fa-building-columns"></i></div>
       <div>
-        <h1 id="office-name">อาคารสำนักงานเทศบาล</h1>
+        <h1 id="office-name">อาคารสำนักงานเทศบาลเมืองศรีสะเกษ</h1>
         <p>360° Virtual Tour | Municipal Office</p>
       </div>
     </div>
@@ -93,7 +92,7 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
 <main class="container">
   <div class="section-heading">
     <h2><i class="fa-solid fa-vr-cardboard"></i> ทัวร์เสมือนจริง 360 องศา อาคารสำนักงาน</h2>
-    <p>สำรวจจุดให้บริการประชาชนและศึกษาข้อมูลเบื้องต้นก่อนเดินทางมาติดต่อ</p>
+    <p>สำรวจจุดให้บริการประชาชนและห้องต่าง ๆ ภายในอาคารก่อนเดินทางมาติดต่อ</p>
   </div>
 
   <div class="tour-layout">
@@ -123,7 +122,7 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
         <div class="minimap" id="minimap">
           <img src="assets/office-map.jpg" alt="แผนผังตำแหน่งจุดบริการภายในอาคารสำนักงาน"
             onerror="this.style.display='none';document.getElementById('map-fallback').style.display='grid';">
-          <div id="map-fallback" style="display:none;position:absolute;inset:0;place-items:center;text-align:center;background:#edf5ef;color:#176b45;padding:10px;font-size:12px">
+          <div id="map-fallback" style="display:none;position:absolute;inset:0;place-items:center;text-align:center;background:var(--primary-soft);color:var(--primary);padding:10px;font-size:12px">
             กรุณาเพิ่มภาพแผนผัง<br>office-map.jpg
           </div>
           <div id="map-points"></div>
@@ -165,70 +164,92 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
 </main>
 
 <footer>
-  <strong id="footer-office-name">อาคารสำนักงานเทศบาล</strong>
+  <strong id="footer-office-name">อาคารสำนักงานเทศบาลเมืองศรีสะเกษ</strong>
   <p>360° Virtual Tour | Municipal Office</p>
 </footer>
 
 <script>
-const OFFICE_NAME = "อาคารสำนักงานเทศบาล";
+const OFFICE_NAME = "อาคารสำนักงานเทศบาลเมืองศรีสะเกษ";
 document.getElementById("office-name").textContent = OFFICE_NAME;
 document.getElementById("footer-office-name").textContent = OFFICE_NAME;
 
 const scenes = [
   {
-    id:"information",
-    category:"ประชาสัมพันธ์และรับเรื่อง",
-    name:"จุดประชาสัมพันธ์ / รับเรื่อง",
-    description:"จุดติดต่อสอบถามข้อมูลเบื้องต้น รับคำแนะนำเกี่ยวกับหน่วยงานและขั้นตอนการติดต่อราชการ",
-    documents:"เอกสารที่เกี่ยวข้องกับเรื่องที่ต้องการติดต่อ (ถ้ามี)\nบัตรประจำตัวประชาชน (กรณีจำเป็น)",
-    steps:"1. แจ้งเรื่องที่ต้องการติดต่อ\n2. รับคำแนะนำหรือบัตรคิว (ถ้ามี)\n3. ติดต่อเจ้าหน้าที่หรือหน่วยงานที่เกี่ยวข้อง",
-    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
-    thinglinkId:"",
-    x:50,y:18,icon:"fa-circle-info"
-  },
-  {
-    id:"civil",
-    category:"งานทะเบียนและบัตร",
-    name:"งานทะเบียนราษฎร / บัตรประจำตัว",
-    description:"จุดให้บริการด้านทะเบียนราษฎรและบัตรประจำตัวประชาชน เช่น งานแจ้งเกิด แจ้งตาย ย้ายที่อยู่ หรือบริการอื่นตามอำนาจหน้าที่ของหน่วยงาน",
-    documents:"บัตรประจำตัวประชาชน\nเอกสารประกอบตามประเภทคำร้อง\nตรวจสอบรายการเอกสารกับเจ้าหน้าที่",
-    steps:"1. แจ้งประเภทบริการที่ต้องการ\n2. ยื่นเอกสารให้เจ้าหน้าที่ตรวจสอบ\n3. ดำเนินการตามขั้นตอนของงานทะเบียน",
-    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
-    thinglinkId:"",
-    x:28,y:38,icon:"fa-id-card"
-  },
-  {
-    id:"revenue",
-    category:"ภาษีและรายได้",
-    name:"งานจัดเก็บภาษี / รายได้",
-    description:"จุดให้บริการข้อมูลและดำเนินงานเกี่ยวกับภาษีและรายได้ของท้องถิ่น",
-    documents:"บัตรประจำตัวประชาชน\nเอกสารเกี่ยวกับทรัพย์สินหรือรายการภาษี (ตามกรณี)\nเอกสารอื่นตามที่เจ้าหน้าที่แจ้ง",
-    steps:"1. แจ้งประเภทภาษีหรือเรื่องที่ต้องการติดต่อ\n2. ยื่นเอกสารให้เจ้าหน้าที่ตรวจสอบ\n3. ดำเนินการชำระหรือรับคำแนะนำ",
-    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
-    thinglinkId:"",
-    x:72,y:38,icon:"fa-file-invoice-dollar"
-  },
-  {
-    id:"public-works",
-    category:"งานช่างและสาธารณูปโภค",
-    name:"งานช่าง / โครงสร้างพื้นฐาน",
-    description:"จุดติดต่อเกี่ยวกับงานสาธารณูปโภคและโครงสร้างพื้นฐาน เช่น ถนน ไฟฟ้าสาธารณะ และทางระบายน้ำ",
-    documents:"รายละเอียดสถานที่หรือจุดที่พบปัญหา\nภาพถ่ายประกอบ (ถ้ามี)\nชื่อและช่องทางติดต่อกลับ",
-    steps:"1. แจ้งประเภทปัญหาและสถานที่\n2. ให้ข้อมูลประกอบแก่เจ้าหน้าที่\n3. รับเลขรับเรื่องหรือช่องทางติดตาม (ถ้ามี)",
-    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
-    thinglinkId:"",
-    x:28,y:72,icon:"fa-screwdriver-wrench"
-  },
-  {
-    id:"welfare",
-    category:"สวัสดิการสังคม",
-    name:"งานสวัสดิการสังคม",
-    description:"จุดให้ข้อมูลและรับคำร้องเกี่ยวกับงานสวัสดิการสังคมและการช่วยเหลือประชาชน",
-    documents:"บัตรประจำตัวประชาชน\nเอกสารแสดงคุณสมบัติตามประเภทสิทธิหรือคำร้อง\nตรวจสอบเอกสารฉบับจริงกับหน่วยงาน",
+    id:"social-welfare",
+    category:"หน่วยงานและบริการประชาชน",
+    name:"กองสวัสดิการสังคม",
+    description:"จุดให้ข้อมูล รับคำร้อง และประสานงานด้านสวัสดิการสังคมและการช่วยเหลือประชาชน",
+    documents:"บัตรประจำตัวประชาชน\nเอกสารแสดงคุณสมบัติตามประเภทสิทธิหรือคำร้อง\nตรวจสอบเอกสารฉบับจริงกับเจ้าหน้าที่",
     steps:"1. แจ้งประเภทสวัสดิการที่ต้องการติดต่อ\n2. ยื่นเอกสารเพื่อให้เจ้าหน้าที่ตรวจสอบ\n3. รับคำแนะนำเกี่ยวกับการพิจารณาและติดตามผล",
     location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
     thinglinkId:"",
-    x:72,y:72,icon:"fa-hand-holding-heart"
+    x:20,y:25,icon:"fa-hand-holding-heart"
+  },
+  {
+    id:"strategy",
+    category:"หน่วยงานและบริการประชาชน",
+    name:"กองยุทธ",
+    description:"หน่วยงานด้านยุทธศาสตร์ แผนพัฒนา และประสานงานโครงการของเทศบาล",
+    documents:"เอกสารโครงการหรือหนังสือราชการที่เกี่ยวข้อง (ถ้ามี)\nบัตรประจำตัวประชาชน (กรณีติดต่อในนามบุคคล)",
+    steps:"1. แจ้งเรื่องหรือวัตถุประสงค์ในการติดต่อ\n2. ส่งมอบเอกสารหรือข้อมูลประกอบ\n3. รอเจ้าหน้าที่ตรวจสอบและดำเนินการ",
+    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
+    thinglinkId:"",
+    x:42,y:25,icon:"fa-chess-knight"
+  },
+  {
+    id:"mongkol-hall",
+    category:"ห้องประชุมและรับรอง",
+    name:"ห้องประชุมมงคล",
+    description:"ห้องประชุมสำหรับจัดกิจกรรม การประชุมหน่วยงาน และภารกิจสำคัญของเทศบาล",
+    documents:"หนังสือขออนุญาตใช้สถานที่หรือกำหนดการประชุม\nรายชื่อผู้เข้าร่วม (ถ้ามี)",
+    steps:"1. ตรวจสอบตารางการใช้ห้องกับเจ้าหน้าที่\n2. ยื่นคำขอหรือเอกสารยืนยัน\n3. เข้าใช้งานตามเวลาที่กำหนด",
+    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
+    thinglinkId:"",
+    x:64,y:25,icon:"fa-people-group"
+  },
+  {
+    id:"council-hall",
+    category:"ห้องประชุมและรับรอง",
+    name:"ห้องประชุมสภา",
+    description:"ห้องประชุมสภาเทศบาล สำหรับการประชุมสภาและพิธีการสำคัญ",
+    documents:"ระเบียบวาระหรือหนังสือเชิญประชุม\nบัตรประจำตัวหรือเอกสารยืนยันตัวตน",
+    steps:"1. ลงทะเบียนเข้าพื้นที่ตามจุดที่กำหนด\n2. ปฏิบัติตามระเบียบของห้องประชุม\n3. เข้าประจำที่นั่งตามกำหนดการ",
+    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
+    thinglinkId:"",
+    x:84,y:25,icon:"fa-landmark"
+  },
+  {
+    id:"reception-2",
+    category:"ห้องประชุมและรับรอง",
+    name:"ห้องรับรองชั้น 2",
+    description:"ห้องรับรองแขก คณะผู้บริหาร และผู้มาติดต่อราชการบนชั้น 2",
+    documents:"หนังสือแจ้งกำหนดการเข้าพบหรือนัดหมาย\nบัตรประจำตัวประชาชน",
+    steps:"1. แจ้งนัดหมายกับเจ้าหน้าที่รับรอง\n2. ขึ้นไปยังชั้น 2 ตามคำแนะนำ\n3. รอรับการต้อนรับภายในห้องรับรอง",
+    location:"ตำแหน่ง: ชั้น 2 (แก้ไขตามอาคารจริง)\nเวลาบริการ: ระบุเวลาทำการจริง",
+    thinglinkId:"",
+    x:25,y:72,icon:"fa-couch"
+  },
+  {
+    id:"prevention",
+    category:"หน่วยงานและบริการประชาชน",
+    name:"ป้องกัน",
+    description:"หน่วยงานด้านการป้องกันและบรรเทาสาธารณภัย การแจ้งเหตุ และความปลอดภัย",
+    documents:"รายละเอียดจุดเกิดเหตุหรือสถานที่\nภาพถ่ายประกอบ (ถ้ามี)\nเบอร์โทรศัพท์สำหรับติดต่อกลับ",
+    steps:"1. แจ้งเหตุหรือขอรับคำปรึกษา\n2. ระบุพิกัดและรายละเอียดเบื้องต้น\n3. รอการประสานงานจากเจ้าหน้าที่",
+    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
+    thinglinkId:"",
+    x:52,y:72,icon:"fa-shield-halved"
+  },
+  {
+    id:"id-card-building",
+    category:"หน่วยงานและบริการประชาชน",
+    name:"ตึกถ่ายบัตร",
+    description:"จุดให้บริการด้านทะเบียนราษฎรและทำบัตรประจำตัวประชาชน",
+    documents:"บัตรประจำตัวประชาชนใบเดิม (กรณีทำใหม่/เปลี่ยน)\nเอกสารประกอบตามกรณีที่เจ้าหน้าที่แจ้ง",
+    steps:"1. รับบัตรคิวและตรวจสอบเอกสารเบื้องต้น\n2. ถ่ายภาพและบันทึกข้อมูลชีวภาพ\n3. ตรวจสอบความถูกต้องและรับบัตร",
+    location:"ตำแหน่ง: ตึกถ่ายบัตร (แก้ไขตามผังจริง)\nเวลาบริการ: ระบุเวลาทำการจริง",
+    thinglinkId:"",
+    x:78,y:72,icon:"fa-id-card"
   }
 ];
 
@@ -351,7 +372,7 @@ document.getElementById("service-search").addEventListener("input",event=>{
 
 createMenu();
 createMap();
-selectScene("information");
+selectScene("social-welfare");
 </script>
 </body>
 </html>
