@@ -14,27 +14,43 @@ button,input{font-family:inherit}button{cursor:pointer}
 .header{background:linear-gradient(120deg,var(--primary-dark),var(--primary));color:white;padding:25px 5%}
 .header-content{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
 .brand{display:flex;align-items:center;gap:14px}
-.brand-icon{width:56px;height:56px;border-radius:50%;background:transparent;padding:0;display:grid;place-items:center;overflow:hidden;border:2px solid rgba(255,255,255,.35);box-shadow:0 4px 12px rgba(0,0,0,.18);flex-shrink:0}
-.brand-icon img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;transform:scale(1.14)}
+.brand-icon{width:58px;height:58px;border-radius:50%;background:transparent;padding:0;display:grid;place-items:center;overflow:hidden;border:2px solid rgba(255,255,255,.45);box-shadow:0 4px 12px rgba(0,0,0,.22);flex-shrink:0}
+.brand-icon img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;transform:scale(1.32)}
 .brand h1{font-size:20px;margin:0}.brand p{font-size:12px;margin:4px 0 0;opacity:.88}
 .header-label{font-size:12px;letter-spacing:1px;color:#f5dfab}
 .accessibility{max-width:1400px;margin:20px auto 0;padding:0 20px;display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px}
 .accessibility button{border:1px solid var(--border);background:var(--card);color:var(--text);padding:9px 14px;border-radius:9px;font-size:14px;font-weight:500}
 .accessibility button:hover,.accessibility button:focus-visible{border-color:var(--primary);outline:2px solid var(--primary);outline-offset:2px}
 .container{width:min(1400px,94%);margin:25px auto}
-.section-heading{margin-bottom:20px}.section-heading h2{margin:0;font-size:25px;color:var(--primary-dark)}
+.section-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.section-heading h2{margin:0;font-size:25px;color:var(--primary-dark)}
 .section-heading p{color:var(--muted);margin:5px 0;font-size:14px}
-.tour-layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}
-.sidebar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
-.sidebar h3{font-size:18px;margin:0 0 16px}
-.search-box{position:relative;margin-bottom:12px}.search-box i{position:absolute;left:12px;top:13px;color:var(--muted)}
+.menu-toggle-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--primary);background:var(--primary);color:#fff;padding:10px 16px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:0 4px 12px rgba(13,53,102,.15)}
+.menu-toggle-btn:hover,.menu-toggle-btn:focus-visible{background:var(--primary-dark);outline:2px solid var(--accent);outline-offset:2px}
+.tour-layout{position:relative}
+.sidebar-backdrop{display:none;position:fixed;inset:0;background:rgba(13,32,51,.35);z-index:29}
+.sidebar-backdrop.open{display:block}
+.sidebar{display:none;position:fixed;top:0;left:0;width:min(330px,88vw);height:100vh;z-index:30;overflow-y:auto;background:var(--card);border-right:1px solid var(--border);border-radius:0 var(--radius) var(--radius) 0;padding:20px;box-shadow:8px 0 28px rgba(0,0,0,.18)}
+.sidebar.open{display:block}
+.sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.sidebar h3{font-size:18px;margin:0}
+.close-sidebar-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);display:grid;place-items:center}
+.close-sidebar-btn:hover{border-color:var(--primary);color:var(--primary-dark)}
+.search-box{position:relative;margin-bottom:14px}.search-box i{position:absolute;left:12px;top:13px;color:var(--muted)}
 .search-box input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:13px}
-.category-title{font-size:13px;font-weight:600;color:var(--muted);margin:20px 0 9px}
-.tour-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px;margin-bottom:7px;border:1px solid transparent;background:transparent;border-radius:10px;color:var(--text);font-size:14px;transition:.2s}
+.category-group{border:1px solid var(--border);border-radius:12px;background:var(--bg);margin-bottom:10px;overflow:hidden}
+.category-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border:0;background:var(--primary-soft);color:var(--primary-dark);font-size:13px;font-weight:600;text-align:left}
+.category-toggle:hover{background:var(--primary-hover)}
+.category-meta{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--primary)}
+.category-items{padding:8px;background:var(--card)}
+.category-items[hidden]{display:none}
+.tour-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;margin-bottom:5px;border:1px solid transparent;background:transparent;border-radius:10px;color:var(--text);font-size:14px;transition:.2s}
+.tour-btn:last-child{margin-bottom:0}
 .tour-btn:hover{background:var(--primary-soft)}.tour-btn.active{background:var(--primary-hover);border-color:var(--primary);color:var(--primary-dark);font-weight:600}
 .tour-btn:focus-visible{outline:3px solid var(--accent)}.tour-btn i{width:20px;text-align:center}
 .viewer-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;min-width:0}
 .viewer-header{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.viewer-header-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .viewer-header h3{font-size:17px;margin:0}.live-label{color:var(--primary);background:var(--primary-soft);padding:5px 10px;border-radius:20px;font-size:11px;font-weight:600}
 .viewer-area{position:relative;width:100%;height:560px;background:#122033}
 #tour-frame{width:100%;height:100%;border:0;display:block}
@@ -57,12 +73,15 @@ button,input{font-family:inherit}button{cursor:pointer}
 .map-section h3{margin-top:0}.map-section p{color:var(--muted);font-size:13px}
 .map-guide{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
 .note{font-size:12px;line-height:1.7;color:var(--muted);margin-top:12px}
-body.high-contrast{--bg:#000;--card:#101010;--text:#fff;--muted:#fff;--border:#ff0;--primary:#ff0;--primary-dark:#ff0}
-body.high-contrast .header{background:#000;border-bottom:2px solid yellow}
-body.high-contrast .tour-btn.active,body.high-contrast .accessibility button{background:#ff0;color:#000}
-body.high-contrast .section-heading h2,body.high-contrast .info-card h3,body.high-contrast .detail-item h4{color:#ff0}
+body.high-contrast{--bg:#dcebfa;--card:#fff;--text:#071d38;--muted:#123b6d;--border:#0d3566;--primary:#0b4282;--primary-dark:#06254b;--primary-soft:#c7def7;--primary-hover:#b3d3f5}
+body.high-contrast .header{background:linear-gradient(120deg,#06254b,#0b4282);border-bottom:3px solid #59a5ff}
+body.high-contrast .accessibility button{background:#0b4282;color:#fff;border-color:#06254b;font-weight:600}
+body.high-contrast .menu-toggle-btn{background:#06254b;color:#fff;border-color:#06254b}
+body.high-contrast .tour-btn.active{background:#0b4282;color:#fff;border-color:#06254b}
+body.high-contrast .viewer-area{background:#071d38}
+body.high-contrast .section-heading h2,body.high-contrast .info-card h3,body.high-contrast .detail-item h4{color:#06254b}
 footer{background:var(--primary-dark);color:white;padding:25px;text-align:center;font-size:13px;margin-top:40px}
-@media(max-width:850px){.tour-layout{grid-template-columns:1fr}.sidebar{padding:16px}.viewer-area{height:480px}.detail-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:850px){.viewer-area{height:480px}.detail-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:550px){.header-content{align-items:flex-start}.brand h1{font-size:16px}.header-label{display:none}.accessibility{justify-content:center}.accessibility button{padding:9px 11px}.section-heading h2{font-size:20px}.viewer-area{height:430px}.minimap{width:125px;height:115px;top:10px;right:10px}.container{width:94%}.detail-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -94,13 +113,25 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
 
 <main class="container">
   <div class="section-heading">
-    <h2><i class="fa-solid fa-vr-cardboard"></i> ทัวร์เสมือนจริง 360 องศา อาคารสำนักงาน</h2>
-    <p>สำรวจจุดให้บริการประชาชนและห้องต่าง ๆ ภายในอาคารก่อนเดินทางมาติดต่อ</p>
+    <div>
+      <h2><i class="fa-solid fa-vr-cardboard"></i> ทัวร์เสมือนจริง 360 องศา อาคารสำนักงาน</h2>
+      <p>สำรวจจุดให้บริการประชาชนและห้องต่าง ๆ ภายในอาคารก่อนเดินทางมาติดต่อ</p>
+    </div>
+    <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-expanded="false" aria-controls="tourSidebar" onclick="toggleSidebar()">
+      <i class="fa-solid fa-bars"></i> เลือกจุดบริการ
+    </button>
   </div>
 
   <div class="tour-layout">
-    <aside class="sidebar">
-      <h3><i class="fa-solid fa-map-location-dot"></i> เลือกจุดบริการ</h3>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
+    <aside class="sidebar" id="tourSidebar" aria-label="เมนูเลือกจุดบริการ">
+      <div class="sidebar-top">
+        <h3><i class="fa-solid fa-map-location-dot"></i> เลือกจุดบริการ</h3>
+        <button type="button" class="close-sidebar-btn" aria-label="ปิดเมนูเลือกจุดบริการ" onclick="toggleSidebar(false)">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
       <div class="search-box">
         <i class="fa-solid fa-magnifying-glass"></i>
         <input type="search" id="service-search" placeholder="ค้นหาห้องหรือบริการ..." aria-label="ค้นหาห้องหรือบริการ">
@@ -110,7 +141,12 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
 
     <section class="viewer-card">
       <div class="viewer-header">
-        <h3 id="scene-title">เลือกจุดบริการ</h3>
+        <div class="viewer-header-left">
+          <button type="button" class="menu-toggle-btn" aria-controls="tourSidebar" onclick="toggleSidebar()">
+            <i class="fa-solid fa-list-ul"></i> รายชื่อห้อง
+          </button>
+          <h3 id="scene-title">เลือกจุดบริการ</h3>
+        </div>
         <span class="live-label"><i class="fa-solid fa-circle"></i> 360° TOUR</span>
       </div>
 
@@ -118,7 +154,7 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
         <div class="viewer-placeholder" id="viewer-placeholder">
           <i class="fa-solid fa-panorama"></i>
           <strong>ภาพทัวร์เสมือนจริง 360 องศา</strong>
-          <p>เลือกจุดบริการจากเมนู หรือหมายเลขบนแผนผัง เพื่อเริ่มต้นเข้าชม</p>
+          <p>กดปุ่ม "เลือกจุดบริการ" หรือหมายเลขบนแผนผัง เพื่อเริ่มต้นเข้าชม</p>
         </div>
         <iframe id="tour-frame" title="ภาพทัวร์เสมือนจริง 360 องศา" allowfullscreen allow="fullscreen; gyroscope; accelerometer" loading="lazy" style="display:none"></iframe>
 
@@ -138,7 +174,7 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
         <p id="info-description">เลือกจุดบริการเพื่อดูรายละเอียด</p>
         <div class="detail-grid">
           <div class="detail-item">
-            <h4><i class="fa-solid fa-file-lines"></i> บริการ</h4>
+            <h4><i class="fa-solid fa-file-lines"></i> เอกสารที่ควรเตรียม</h4>
             <p id="info-documents">กรุณาเลือกจุดบริการ</p>
           </div>
           <div class="detail-item">
@@ -146,7 +182,7 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
             <p id="info-steps">กรุณาเลือกจุดบริการ</p>
           </div>
           <div class="detail-item">
-            <h4><i class="fa-solid fa-location-dot"></i> คู่มือการใช้ห้อง/ เวลาบริการ</h4>
+            <h4><i class="fa-solid fa-location-dot"></i> ตำแหน่ง / เวลาบริการ</h4>
             <p id="info-location">กรุณาเลือกจุดบริการ</p>
           </div>
         </div>
@@ -157,7 +193,7 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
   <section class="map-section">
     <h3><i class="fa-solid fa-location-crosshairs"></i> วิธีใช้งานระบบ</h3>
     <div class="map-guide">
-      <span><i class="fa-solid fa-hand-pointer"></i> คลิกเมนูเพื่อเลือกจุดบริการ</span>
+      <span><i class="fa-solid fa-hand-pointer"></i> กดปุ่มเมนูเพื่อเปิดรายชื่อห้อง</span>
       <span><i class="fa-solid fa-map"></i> คลิกหมายเลขบนแผนผังเพื่อเปลี่ยนจุดชม</span>
       <span><i class="fa-solid fa-arrows-rotate"></i> ลากภาพเพื่อหมุนมุมมอง 360°</span>
       <span><i class="fa-solid fa-magnifying-glass-plus"></i> ใช้เมาส์หรือสัมผัสเพื่อซูม</span>
@@ -172,7 +208,7 @@ footer{background:var(--primary-dark);color:white;padding:25px;text-align:center
 </footer>
 
 <script>
-const OFFICE_NAME = "อาคารสำนักงานเทศบาลเมืองศรีสะเกษ";
+const OFFICE_NAME = "เทศบาลเมืองศรีสะเกษ";
 document.getElementById("office-name").textContent = OFFICE_NAME;
 document.getElementById("footer-office-name").textContent = OFFICE_NAME;
 
@@ -259,11 +295,27 @@ const scenes = [
 let currentScene = null;
 let fontLevel = 0;
 const fontSizes = [100,110,120,130,140];
+const openCategories = {};
+
+function toggleSidebar(forceState){
+  const sidebar=document.getElementById("tourSidebar");
+  const backdrop=document.getElementById("sidebarBackdrop");
+  const toggleBtn=document.getElementById("menuToggleBtn");
+  const shouldOpen=typeof forceState==="boolean"?forceState:!sidebar.classList.contains("open");
+  sidebar.classList.toggle("open",shouldOpen);
+  backdrop.classList.toggle("open",shouldOpen);
+  if(toggleBtn)toggleBtn.setAttribute("aria-expanded",String(shouldOpen));
+}
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")toggleSidebar(false);
+});
 
 function createMenu(filter=""){
   const menu=document.getElementById("tour-menu");
   menu.innerHTML="";
   const query=filter.trim().toLowerCase();
+  const hasQuery=query.length>0;
   const matched=scenes.filter(s=>(s.name+" "+s.category+" "+s.description).toLowerCase().includes(query));
   const categories=[...new Set(matched.map(s=>s.category))];
 
@@ -273,13 +325,45 @@ function createMenu(filter=""){
   }
 
   categories.forEach(category=>{
-    const heading=document.createElement("div");
-    heading.className="category-title";
-    heading.textContent=category;
-    menu.appendChild(heading);
+    const items=matched.filter(s=>s.category===category);
+    const isExpanded=hasQuery?true:Boolean(openCategories[category]);
 
-    matched.filter(s=>s.category===category).forEach(scene=>{
+    const group=document.createElement("div");
+    group.className="category-group";
+
+    const toggleBtn=document.createElement("button");
+    toggleBtn.type="button";
+    toggleBtn.className="category-toggle";
+    toggleBtn.setAttribute("aria-expanded",String(isExpanded));
+
+    const titleSpan=document.createElement("span");
+    titleSpan.textContent=category;
+
+    const metaSpan=document.createElement("span");
+    metaSpan.className="category-meta";
+    const countText=document.createElement("span");
+    countText.textContent=items.length+" ห้อง";
+    const chevron=document.createElement("i");
+    chevron.className="fa-solid "+(isExpanded?"fa-chevron-up":"fa-chevron-down");
+    metaSpan.append(countText,chevron);
+
+    toggleBtn.append(titleSpan,metaSpan);
+
+    const listBox=document.createElement("div");
+    listBox.className="category-items";
+    listBox.hidden=!isExpanded;
+
+    toggleBtn.addEventListener("click",()=>{
+      const nextState=listBox.hidden;
+      listBox.hidden=!nextState;
+      openCategories[category]=nextState;
+      toggleBtn.setAttribute("aria-expanded",String(nextState));
+      chevron.className="fa-solid "+(nextState?"fa-chevron-up":"fa-chevron-down");
+    });
+
+    items.forEach(scene=>{
       const btn=document.createElement("button");
+      btn.type="button";
       btn.className="tour-btn";
       btn.dataset.id=scene.id;
 
@@ -290,9 +374,15 @@ function createMenu(filter=""){
       label.textContent=scene.name;
 
       btn.append(icon,label);
-      btn.addEventListener("click",()=>selectScene(scene.id));
-      menu.appendChild(btn);
+      btn.addEventListener("click",()=>{
+        selectScene(scene.id);
+        toggleSidebar(false);
+      });
+      listBox.appendChild(btn);
     });
+
+    group.append(toggleBtn,listBox);
+    menu.appendChild(group);
   });
 
   if(currentScene){
@@ -308,6 +398,7 @@ function createMap(){
 
   scenes.forEach((scene,index)=>{
     const btn=document.createElement("button");
+    btn.type="button";
     btn.className="map-point";
     btn.textContent=index+1;
     btn.title=scene.name;
