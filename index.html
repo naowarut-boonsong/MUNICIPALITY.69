@@ -59,33 +59,17 @@ button,input{font-family:inherit}button{cursor:pointer}
 .viewer-header{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
 .viewer-header-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .viewer-header h3{font-size:calc(18px * var(--font-scale));margin:0;color:var(--primary-dark)}.live-label{color:var(--primary);background:var(--primary-soft);padding:5px 12px;border-radius:20px;font-size:calc(11px * var(--font-scale));font-weight:600}
-.viewer-area{position:relative;width:100%;height:560px;background:radial-gradient(circle at 50% 35%,#1d589e,#0d2747);overflow:hidden}
-#tour-frame,.viewer-placeholder{position:absolute;inset:0;width:100%;height:100%;border:0;transition:all .3s ease;z-index:1}
-#tour-frame{display:block}
-.viewer-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:white;padding:30px;gap:12px;background:radial-gradient(circle at 50% 35%,#1d589e,#0d2747)}
+.viewer-area{position:relative;width:100%;height:560px;background:radial-gradient(circle at 50% 35%,#1d589e,#0d2747)}
+#tour-frame{width:100%;height:100%;border:0;display:block}
+.viewer-placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:white;padding:30px;gap:12px}
 .viewer-placeholder i{font-size:50px;color:var(--accent)}.viewer-placeholder strong{font-size:calc(18px * var(--font-scale))}.viewer-placeholder p{max-width:520px;color:#e3edf7;font-size:calc(13px * var(--font-scale));line-height:1.8;margin:0}
 .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(214,170,67,.18);border:1px solid rgba(214,170,67,.55);color:#f9e7b2;padding:5px 12px;border-radius:999px;font-size:calc(12px * var(--font-scale))}
-.minimap{position:absolute;top:15px;right:15px;width:230px;height:185px;z-index:5;border:2px solid white;border-radius:12px;overflow:hidden;background:#e8f1fb;box-shadow:0 5px 20px rgba(0,0,0,.25);transition:all .3s ease;cursor:pointer}
-.minimap img{width:100%;height:100%;object-fit:contain;display:block;background:#e8f1fb}
-.swap-btn{position:absolute;top:8px;left:8px;z-index:8;border:0;border-radius:8px;padding:6px 10px;background:rgba(13,53,102,.88);color:#fff;font-size:12px;display:inline-flex;align-items:center;gap:6px}
-.swap-btn:hover{background:var(--primary)}
-.map-point{position:absolute;width:28px;height:28px;border-radius:50%;border:2px solid white;background:var(--primary);color:white;font-size:12px;font-weight:700;line-height:1;display:grid;place-items:center;transform:translate(-50%,-50%);z-index:3;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.minimap{position:absolute;top:15px;right:15px;width:190px;height:165px;z-index:5;border:2px solid white;border-radius:12px;overflow:hidden;background:white;box-shadow:0 5px 20px rgba(0,0,0,.25)}
+.minimap img{width:100%;height:100%;object-fit:cover;display:block}
+.map-point{position:absolute;width:24px;height:24px;border-radius:50%;border:2px solid white;background:var(--primary);color:white;font-size:11px;display:grid;place-items:center;transform:translate(-50%,-50%);z-index:2;padding:0}
 .map-point:hover,.map-point:focus-visible{background:var(--accent);color:#122033;outline:2px solid white;outline-offset:2px}
 .map-point.active{background:#e53935;transform:translate(-50%,-50%) scale(1.2)}
-.map-caption{position:absolute;left:0;right:0;bottom:0;padding:5px;text-align:center;background:rgba(0,0,0,.72);color:white;font-size:11px;pointer-events:none;z-index:4}
-
-/* โหมดสลับจอ: แผนผังขึ้นจอใหญ่ ภาพ 360° ย่อเป็นจอเล็กมุมขวาบน */
-.viewer-area.swapped .minimap{inset:0;width:100%;height:100%;border:0;border-radius:0;z-index:1;box-shadow:none;cursor:default}
-.viewer-area.swapped .map-point{width:38px;height:38px;font-size:15px}
-.viewer-area.swapped .map-point.active{transform:translate(-50%,-50%) scale(1.18)}
-.viewer-area.swapped #tour-frame,
-.viewer-area.swapped .viewer-placeholder{inset:auto;top:15px;right:15px;width:230px;height:185px;z-index:6;border:2px solid #fff;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,.25);cursor:pointer}
-.viewer-area.swapped #tour-frame{pointer-events:none}
-.viewer-area.swapped .viewer-placeholder{padding:10px;gap:4px}
-.viewer-area.swapped .viewer-placeholder i{font-size:22px}
-.viewer-area.swapped .viewer-placeholder strong{font-size:12px}
-.viewer-area.swapped .viewer-placeholder p,.viewer-area.swapped .hero-badge{display:none}
-
+.map-caption{position:absolute;left:0;right:0;bottom:0;padding:5px;text-align:center;background:rgba(0,0,0,.72);color:white;font-size:10px;pointer-events:none}
 .info-card{padding:22px;border-top:1px solid var(--border)}
 .info-card[hidden]{display:none}
 .info-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
@@ -110,7 +94,7 @@ body.high-contrast .section-heading h2,body.high-contrast .info-card h3,body.hig
 footer{background:var(--primary-dark);color:white;padding:28px 5%;text-align:center;font-size:calc(13px * var(--font-scale));margin-top:40px;line-height:1.75}
 .footer-credits{max-width:960px;margin:10px auto 0;opacity:.92;font-size:calc(12.5px * var(--font-scale))}
 @media(max-width:850px){.viewer-area{height:480px}.info-sections{grid-template-columns:1fr}.info-block.wide{grid-column:auto}}
-@media(max-width:550px){.header-content{align-items:flex-start}.brand h1{font-size:calc(16px * var(--font-scale))}.header-label{display:none}.accessibility{justify-content:center}.accessibility button{padding:9px 11px}.section-heading h2{font-size:calc(20px * var(--font-scale))}.viewer-area{height:430px}.minimap,.viewer-area.swapped #tour-frame,.viewer-area.swapped .viewer-placeholder{width:140px;height:115px;top:10px;right:10px}.container{width:94%}}
+@media(max-width:550px){.header-content{align-items:flex-start}.brand h1{font-size:calc(16px * var(--font-scale))}.header-label{display:none}.accessibility{justify-content:center}.accessibility button{padding:9px 11px}.section-heading h2{font-size:calc(20px * var(--font-scale))}.viewer-area{height:430px}.minimap{width:125px;height:115px;top:10px;right:10px}.container{width:94%}}
 </style>
 </head>
 <body>
@@ -175,8 +159,8 @@ footer{background:var(--primary-dark);color:white;padding:28px 5%;text-align:cen
         <span class="live-label"><i class="fa-solid fa-circle"></i> 360° TOUR</span>
       </div>
 
-      <div class="viewer-area" id="viewerArea">
-        <div class="viewer-placeholder" id="viewer-placeholder" onclick="handleMainClick(event)">
+      <div class="viewer-area">
+        <div class="viewer-placeholder" id="viewer-placeholder">
           <span class="hero-badge"><i class="fa-solid fa-compass"></i> หน้าหลัก 360° เทศบาลเมืองศรีสะเกษ</span>
           <i class="fa-solid fa-panorama"></i>
           <strong>ภาพทัวร์เสมือนจริง 360 องศา</strong>
@@ -184,14 +168,11 @@ footer{background:var(--primary-dark);color:white;padding:28px 5%;text-align:cen
         </div>
         <iframe id="tour-frame" title="ภาพทัวร์เสมือนจริง 360 องศา" allowfullscreen allow="fullscreen; gyroscope; accelerometer" loading="lazy" style="display:none"></iframe>
 
-        <div class="minimap" id="minimap" onclick="handleMapClick(event)">
-          <button type="button" class="swap-btn" id="swapViewBtn" onclick="toggleSwapView(event)">
-            <i class="fa-solid fa-up-right-and-down-left-from-center"></i> สลับจอ
-          </button>
-          <img src="assets/official-mep.jpg" alt="แผนผังตำแหน่งจุดบริการภายในอาคารสำนักงาน"
+        <div class="minimap" id="minimap">
+          <img src="assets/office-map.jpg" alt="แผนผังตำแหน่งจุดบริการภายในอาคารสำนักงาน"
             onerror="this.style.display='none';document.getElementById('map-fallback').style.display='grid';">
           <div id="map-fallback" style="display:none;position:absolute;inset:0;place-items:center;text-align:center;background:var(--primary-soft);color:var(--primary);padding:10px;font-size:12px">
-            ไม่พบภาพแผนผัง<br>assets/official-mep.jpg
+            กรุณาเพิ่มภาพแผนผัง<br>office-map.jpg
           </div>
           <div id="map-points"></div>
           <div class="map-caption">แผนผังจุดบริการ</div>
@@ -244,10 +225,10 @@ footer{background:var(--primary-dark);color:white;padding:28px 5%;text-align:cen
     <div class="map-guide">
       <span><i class="fa-solid fa-list-ul"></i> กด "รายชื่อห้อง" เพื่อเปิดเมนูเลือกห้อง</span>
       <span><i class="fa-solid fa-map"></i> คลิกหมายเลขบนแผนผังเพื่อเปลี่ยนจุดชมและดูข้อมูลห้อง</span>
-      <span><i class="fa-solid fa-up-right-and-down-left-from-center"></i> กด "สลับจอ" เพื่อขยายแผนผังเต็มจอหรือกลับเป็น 360°</span>
       <span><i class="fa-solid fa-arrows-rotate"></i> ลากภาพเพื่อหมุนมุมมอง 360°</span>
+      <span><i class="fa-solid fa-magnifying-glass-plus"></i> ใช้เมาส์หรือสัมผัสเพื่อซูม</span>
     </div>
-    <p class="note">หมายเหตุ: ปรับค่า x และ y ใน scenes ให้ตรงกับตำแหน่งอาคารจริงบน assets/official-mep.jpg และตรวจสอบข้อมูลบริการก่อนเผยแพร่</p>
+    <p class="note">หมายเหตุ: ข้อมูลเอกสาร ขั้นตอน ตำแหน่ง เวลาทำการ ช่องทางติดต่อ และบุคลากรเป็นข้อมูลตัวอย่าง โปรดตรวจสอบกับหน่วยงานและแก้ไขให้ตรงกับการใช้งานจริงก่อนเผยแพร่</p>
   </section>
 </main>
 
@@ -272,274 +253,299 @@ const scenes = [
     description:"หน้าหลักสำหรับเริ่มต้นชมภาพรวม 360 องศาของเทศบาลเมืองศรีสะเกษ",
     documents:"",steps:"",location:"",contact:"",usage:"",users:"",
     thinglinkId:"2190473800397619686",embedUrl:"",
-    x:58,y:58,icon:"fa-house"
+    x:50,y:12,icon:"fa-building-columns"
   },
   {
     id:"social-welfare",
     category:"หน่วยงานและบริการประชาชน",
-    name:"กองสวัสดิการ",
+    name:"กองสวัสดิการสังคม",
     description:"จุดให้ข้อมูล รับคำร้อง และประสานงานด้านสวัสดิการสังคมและการช่วยเหลือประชาชน",
-    documents:"บัตรประจำตัวประชาชน\nเอกสารแสดงคุณสมบัติตามประเภทสิทธิหรือคำร้อง",
+    documents:"บัตรประจำตัวประชาชน\nเอกสารแสดงคุณสมบัติตามประเภทสิทธิหรือคำร้อง\nตรวจสอบเอกสารฉบับจริงกับเจ้าหน้าที่",
     steps:"1. แจ้งประเภทสวัสดิการที่ต้องการติดต่อ\n2. ยื่นเอกสารเพื่อให้เจ้าหน้าที่ตรวจสอบ\n3. รับคำแนะนำเกี่ยวกับการพิจารณาและติดตามผล",
     location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
-    contact:"เคาน์เตอร์รับเรื่องกองสวัสดิการ / สายตรงหน่วยงาน",
+    contact:"เคาน์เตอร์รับเรื่องกองสวัสดิการสังคม / สายตรงหน่วยงาน",
     usage:"ใช้รับคำร้อง ปรึกษาสิทธิสวัสดิการ และส่งมอบเอกสารประกอบการพิจารณา",
-    users:"ประชาชนผู้ขอรับสวัสดิการ ผู้ดูแล และเจ้าหน้าที่กองสวัสดิการ",
+    users:"ประชาชนผู้ขอรับสวัสดิการ ผู้ดูแล และเจ้าหน้าที่กองสวัสดิการสังคม",
     thinglinkId:"2188954723174842854",embedUrl:"",
-    x:42,y:46,icon:"fa-hand-holding-heart"
+    x:20,y:28,icon:"fa-hand-holding-heart"
   },
   {
     id:"strategy",
     category:"หน่วยงานและบริการประชาชน",
-    name:"กองยุทธศาสตร์",
+    name:"กองยุทธ",
     description:"หน่วยงานด้านยุทธศาสตร์ แผนพัฒนา และประสานงานโครงการของเทศบาล",
-    documents:"เอกสารโครงการหรือหนังสือราชการที่เกี่ยวข้อง (ถ้ามี)\nบัตรประจำตัวประชาชน",
+    documents:"เอกสารโครงการหรือหนังสือราชการที่เกี่ยวข้อง (ถ้ามี)\nบัตรประจำตัวประชาชน (กรณีติดต่อในนามบุคคล)",
     steps:"1. แจ้งเรื่องหรือวัตถุประสงค์ในการติดต่อ\n2. ส่งมอบเอกสารหรือข้อมูลประกอบ\n3. รอเจ้าหน้าที่ตรวจสอบและดำเนินการ",
     location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
-    contact:"กองยุทธศาสตร์และงบประมาณ",
-    usage:"ใช้ประสานงานด้านแผนพัฒนา โครงการ ข้อมูลสถิติ และหนังสือราชการ",
+    contact:"ฝ่ายแผนและงบประมาณ / กองยุทธศาสตร์และงบประมาณ",
+    usage:"ใช้ประสานงานด้านแผนพัฒนา โครงการ ข้อมูลสถิติ และหนังสือราชการที่เกี่ยวข้อง",
     users:"เจ้าหน้าที่เทศบาล หน่วยงานภาคีเครือข่าย และผู้ประสานงานโครงการ",
     thinglinkId:"2188952739826893477",embedUrl:"",
-    x:56,y:38,icon:"fa-chart-line"
+    x:42,y:28,icon:"fa-chess-knight"
   },
   {
     id:"mongkol-hall",
     category:"ห้องประชุมและรับรอง",
-    name:"ห้องประชุมชุมมงคล",
+    name:"ห้องประชุมมงคล",
     description:"ห้องประชุมสำหรับจัดกิจกรรม การประชุมหน่วยงาน และภารกิจสำคัญของเทศบาล",
     documents:"หนังสือขออนุญาตใช้สถานที่หรือกำหนดการประชุม\nรายชื่อผู้เข้าร่วม (ถ้ามี)",
     steps:"1. ตรวจสอบตารางการใช้ห้องกับเจ้าหน้าที่\n2. ยื่นคำขอหรือเอกสารยืนยัน\n3. เข้าใช้งานตามเวลาที่กำหนด",
-    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ตามนัดหมายราชการ",
-    contact:"สำนักปลัด / หน่วยประสานงานห้องประชุม",
-    usage:"ใช้จัดการประชุม สัมมนา และกิจกรรมของหน่วยงาน",
-    users:"ผู้บริหาร ข้าราชการ พนักงานเทศบาล และผู้ได้รับอนุญาต",
-    thinglinkId:"",embedUrl:"",
-    x:72,y:33,icon:"fa-users"
+    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
+    contact:"สำนักปลัด / หน่วยบริหารจัดการห้องประชุม",
+    usage:"ใช้จัดประชุมหน่วยงาน อบรม สัมมนา และเปิดระบบภาพ-เสียงตามระเบียบห้อง",
+    users:"ผู้บริหาร ข้าราชการ พนักงานเทศบาล และวิทยากร/ผู้ได้รับอนุญาต",
+    thinglinkId:"2188951531548574373",embedUrl:"",
+    x:64,y:28,icon:"fa-people-group"
   },
   {
     id:"council-hall",
     category:"ห้องประชุมและรับรอง",
-    name:"ห้องประชุมสภาฯ",
-    description:"ห้องประชุมสำหรับกิจการสภาเทศบาลและการประชุมที่เกี่ยวข้อง",
-    documents:"ระเบียบวาระหรือหนังสือเชิญประชุม\nบัตรประจำตัวผู้เข้าร่วม",
-    steps:"1. ลงทะเบียนเข้าห้องประชุม\n2. นั่งประจำที่ตามสัดส่วนที่กำหนด\n3. ปฏิบัติตามระเบียบการประชุม",
-    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ตามสมัยประชุม",
-    contact:"สำนักงานเลขานุการสภาเทศบาล",
-    usage:"ใช้จัดการประชุมสภาเทศบาลและคณะกรรมการที่เกี่ยวข้อง",
-    users:"สมาชิกสภาเทศบาล ผู้บริหาร และเจ้าหน้าที่ที่ได้รับมอบหมาย",
-    thinglinkId:"",embedUrl:"",
-    x:84,y:52,icon:"fa-landmark"
+    name:"ห้องประชุมสภา",
+    description:"ห้องประชุมสภาเทศบาล สำหรับการประชุมสภาและพิธีการสำคัญ",
+    documents:"ระเบียบวาระหรือหนังสือเชิญประชุม\nบัตรประจำตัวหรือเอกสารยืนยันตัวตน",
+    steps:"1. ลงทะเบียนเข้าพื้นที่ตามจุดที่กำหนด\n2. ปฏิบัติตามระเบียบของห้องประชุม\n3. เข้าประจำที่นั่งตามกำหนดการ",
+    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
+    contact:"ฝ่ายกิจการสภาเทศบาลเมืองศรีสะเกษ",
+    usage:"ใช้สำหรับการประชุมสภาเทศบาล การแถลงนโยบาย และพิธีการตามวาระ",
+    users:"สมาชิกสภาเทศบาล คณะผู้บริหาร เลขานุการสภา และผู้ได้รับอนุญาต",
+    thinglinkId:"2188945008302752421",embedUrl:"",
+    x:84,y:28,icon:"fa-landmark"
   },
   {
-    id:"reception-room",
+    id:"reception-2",
     category:"ห้องประชุมและรับรอง",
-    name:"ห้องรับรอง",
-    description:"พื้นที่รับรองแขก คณะผู้มาเยือน และภารกิจต้อนรับอย่างเป็นทางการ",
-    documents:"กำหนดการต้อนรับหรือหนังสือแจ้งภารกิจ (ถ้ามี)",
-    steps:"1. แจ้งเจ้าหน้าที่ประชาสัมพันธ์หรือผู้ประสานงาน\n2. เข้าพื้นที่รับรองตามคำแนะนำ\n3. ดำเนินการตามกำหนดการ",
-    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ตามภารกิจ",
-    contact:"สำนักปลัด / ฝ่ายอำนวยการ",
-    usage:"ใช้ต้อนรับผู้มาเยือน คณะศึกษาดูงาน และหารือเบื้องต้น",
-    users:"ผู้บริหาร แขกผู้มีเกียรติ และเจ้าหน้าที่ผู้ประสานงาน",
-    thinglinkId:"",embedUrl:"",
-    x:76,y:70,icon:"fa-couch"
+    name:"ห้องรับรองชั้น 2",
+    description:"ห้องรับรองแขก คณะผู้บริหาร และผู้มาติดต่อราชการบนชั้น 2",
+    documents:"หนังสือแจ้งกำหนดการเข้าพบหรือนัดหมาย\nบัตรประจำตัวประชาชน",
+    steps:"1. แจ้งนัดหมายกับเจ้าหน้าที่รับรอง\n2. ขึ้นไปยังชั้น 2 ตามคำแนะนำ\n3. รอรับการต้อนรับภายในห้องรับรอง",
+    location:"ตำแหน่ง: ชั้น 2 (แก้ไขตามอาคารจริง)\nเวลาบริการ: ระบุเวลาทำการจริง",
+    contact:"เจ้าหน้าที่รับรองผู้บริหาร / สำนักปลัด",
+    usage:"ใช้รับรองแขก คณะศึกษาดูงาน และหารือราชการแบบเป็นทางการ",
+    users:"ผู้บริหารเทศบาล แขกผู้มีเกียรติ คณะผู้มาเยือน และเจ้าหน้าที่รับรอง",
+    thinglinkId:"2188937322408444390",embedUrl:"",
+    x:25,y:72,icon:"fa-couch"
   },
   {
-    id:"prevention-room",
+    id:"prevention",
     category:"หน่วยงานและบริการประชาชน",
     name:"ป้องกัน",
-    description:"หน่วยงานด้านงานป้องกันและบรรเทาสาธารณภัยและการประสานเหตุฉุกเฉิน",
-    documents:"แบบคำร้องขอความช่วยเหลือหรือข้อมูลเหตุการณ์ (ถ้ามี)",
-    steps:"1. แจ้งรายละเอียดเหตุหรือบริการที่ต้องการ\n2. ให้ข้อมูลจุดเกิดเหตุและเบอร์ติดต่อ\n3. รับการประสานงานจากเจ้าหน้าที่",
-    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ตามรอบเวรหน่วยงาน",
-    contact:"งานป้องกันและบรรเทาสาธารณภัย",
-    usage:"ใช้รับแจ้งเหตุ ประสานงานฉุกเฉิน และขอคำแนะนำด้านความปลอดภัย",
-    users:"เจ้าหน้าที่ป้องกันฯ และประชาชนผู้ติดต่อราชการ",
-    thinglinkId:"",embedUrl:"",
-    x:50,y:68,icon:"fa-shield-halved"
+    description:"หน่วยงานด้านการป้องกันและบรรเทาสาธารณภัย การแจ้งเหตุ และความปลอดภัย",
+    documents:"รายละเอียดจุดเกิดเหตุหรือสถานที่\nภาพถ่ายประกอบ (ถ้ามี)\nเบอร์โทรศัพท์สำหรับติดต่อกลับ",
+    steps:"1. แจ้งเหตุหรือขอรับคำปรึกษา\n2. ระบุพิกัดและรายละเอียดเบื้องต้น\n3. รอการประสานงานจากเจ้าหน้าที่",
+    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
+    contact:"งานป้องกันและบรรเทาสาธารณภัย / ศูนย์แจ้งเหตุเทศบาล",
+    usage:"ใช้แจ้งเหตุฉุกเฉิน ประสานงานอุปกรณ์บรรเทาสาธารณภัย และขอคำแนะนำด้านความปลอดภัย",
+    users:"ประชาชนผู้แจ้งเหตุ เจ้าหน้าที่ป้องกันและบรรเทาสาธารณภัย และหน่วยกู้ภัยที่เกี่ยวข้อง",
+    thinglinkId:"2188944120112743077",embedUrl:"",
+    x:52,y:72,icon:"fa-shield-halved"
   },
   {
-    id:"id-card-room",
+    id:"id-card-building",
     category:"หน่วยงานและบริการประชาชน",
-    name:"ห้องถ่ายบัตรประชาชน",
-    description:"จุดให้บริการทำบัตรประจำตัวประชาชนและงานทะเบียนที่เกี่ยวข้อง",
-    documents:"เอกสารยืนยันตัวตนหรือหลักฐานตามกรณี (เช่น ใบแจ้งความกรณีบัตรหาย)",
-    steps:"1. รับบัตรคิวและตรวจสอบเอกสารเบื้องต้น\n2. ถ่ายภาพและบันทึกข้อมูลชีวมิติ\n3. ตรวจสอบความถูกต้องและรับใบนัด/บัตร",
-    location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",
-    contact:"ฝ่ายทะเบียน / จุดบริการบัตรประชาชน",
-    usage:"ใช้ถ่ายบัตรประจำตัวประชาชนและตรวจสอบข้อมูลทะเบียน",
-    users:"ประชาชนผู้ขอทำบัตรและเจ้าหน้าที่ทะเบียน",
-    thinglinkId:"",embedUrl:"",
-    x:88,y:78,icon:"fa-id-card"
+    name:"ตึกถ่ายบัตร",
+    description:"จุดให้บริการด้านทะเบียนราษฎรและทำบัตรประจำตัวประชาชน",
+    documents:"บัตรประจำตัวประชาชนใบเดิม (กรณีทำใหม่/เปลี่ยน)\nเอกสารประกอบตามกรณีที่เจ้าหน้าที่แจ้ง",
+    steps:"1. รับบัตรคิวและตรวจสอบเอกสารเบื้องต้น\n2. ถ่ายภาพและบันทึกข้อมูลชีวภาพ\n3. ตรวจสอบความถูกต้องและรับบัตร",
+    location:"ตำแหน่ง: ตึกถ่ายบัตร (แก้ไขตามผังจริง)\nเวลาบริการ: ระบุเวลาทำการจริง",
+    contact:"จุดบริการทะเบียนราษฎร / ตึกถ่ายบัตร",
+    usage:"ใช้ทำบัตรประจำตัวประชาชนใหม่ เปลี่ยนบัตร หรือตรวจสอบข้อมูลทะเบียนตามคิว",
+    users:"ประชาชนผู้ขอทำบัตรประจำตัวประชาชน และเจ้าหน้าที่งานทะเบียน",
+    thinglinkId:"2188923726509114021",embedUrl:"",
+    x:78,y:72,icon:"fa-id-card"
   }
 ];
 
-let activeSceneId = "overview";
-let fontStep = 0;
+let currentScene = null;
+let fontIndex = 1;
+const fontScales = [0.9, 1, 1.12, 1.24, 1.35];
+const openCategories = {};
 
-function getEmbedSrc(scene){
-  if(scene.embedUrl) return scene.embedUrl;
-  if(scene.thinglinkId) return `https://www.thinglink.com/card/${scene.thinglinkId}`;
-  return "";
+function toggleSidebar(forceState){
+  const sidebar=document.getElementById("tourSidebar");
+  const backdrop=document.getElementById("sidebarBackdrop");
+  const toggleBtn=document.getElementById("menuToggleBtn");
+  const shouldOpen=typeof forceState==="boolean"?forceState:!sidebar.classList.contains("open");
+  sidebar.classList.toggle("open",shouldOpen);
+  backdrop.classList.toggle("open",shouldOpen);
+  if(toggleBtn)toggleBtn.setAttribute("aria-expanded",String(shouldOpen));
 }
 
-function toggleSidebar(force){
-  const sidebar = document.getElementById("tourSidebar");
-  const backdrop = document.getElementById("sidebarBackdrop");
-  const toggleBtn = document.getElementById("menuToggleBtn");
-  const next = typeof force === "boolean" ? force : !sidebar.classList.contains("open");
-  sidebar.classList.toggle("open", next);
-  backdrop.classList.toggle("open", next);
-  toggleBtn.setAttribute("aria-expanded", String(next));
-}
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")toggleSidebar(false);
+});
 
-function renderMenu(filterText = ""){
-  const menu = document.getElementById("tour-menu");
-  const q = filterText.trim().toLowerCase();
-  const grouped = new Map();
+function createMenu(filter=""){
+  const menu=document.getElementById("tour-menu");
+  menu.innerHTML="";
+  const query=filter.trim().toLowerCase();
+  const hasQuery=query.length>0;
+  const matched=scenes.filter(s=>(s.name+" "+s.category+" "+s.description+" "+s.users).toLowerCase().includes(query));
+  const categories=[...new Set(matched.map(s=>s.category))];
 
-  scenes.forEach(s => {
-    if(q && !s.name.toLowerCase().includes(q) && !s.category.toLowerCase().includes(q) && !s.description.toLowerCase().includes(q)) return;
-    if(!grouped.has(s.category)) grouped.set(s.category, []);
-    grouped.get(s.category).push(s);
-  });
-
-  menu.innerHTML = "";
-  if(grouped.size === 0){
-    menu.innerHTML = '<p class="note">ไม่พบห้องหรือบริการที่ค้นหา</p>';
+  if(!matched.length){
+    menu.innerHTML='<p class="note">ไม่พบห้องที่ค้นหา</p>';
     return;
   }
 
-  grouped.forEach((items, category) => {
-    const group = document.createElement("div");
-    group.className = "category-group";
+  categories.forEach(category=>{
+    const items=matched.filter(s=>s.category===category);
+    const isExpanded=hasQuery?true:Boolean(openCategories[category]);
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "category-toggle";
-    btn.innerHTML = `<span>${category}</span><span class="category-meta">${items.length} <i class="fa-solid fa-chevron-down"></i></span>`;
+    const group=document.createElement("div");
+    group.className="category-group";
 
-    const list = document.createElement("div");
-    list.className = "category-items";
+    const toggleBtn=document.createElement("button");
+    toggleBtn.type="button";
+    toggleBtn.className="category-toggle";
+    toggleBtn.setAttribute("aria-expanded",String(isExpanded));
 
-    items.forEach(scene => {
-      const itemBtn = document.createElement("button");
-      itemBtn.type = "button";
-      itemBtn.className = "tour-btn" + (scene.id === activeSceneId ? " active" : "");
-      itemBtn.innerHTML = `<i class="fa-solid ${scene.icon}"></i><span>${scene.name}</span>`;
-      itemBtn.onclick = () => {
-        selectScene(scene.id);
-        toggleSidebar(false);
-      };
-      list.appendChild(itemBtn);
+    const titleSpan=document.createElement("span");
+    titleSpan.textContent=category;
+
+    const metaSpan=document.createElement("span");
+    metaSpan.className="category-meta";
+    const countText=document.createElement("span");
+    countText.textContent=items.length+" จุด";
+    const chevron=document.createElement("i");
+    chevron.className="fa-solid "+(isExpanded?"fa-chevron-up":"fa-chevron-down");
+    metaSpan.append(countText,chevron);
+
+    toggleBtn.append(titleSpan,metaSpan);
+
+    const listBox=document.createElement("div");
+    listBox.className="category-items";
+    listBox.hidden=!isExpanded;
+
+    toggleBtn.addEventListener("click",()=>{
+      const nextState=listBox.hidden;
+      listBox.hidden=!nextState;
+      openCategories[category]=nextState;
+      toggleBtn.setAttribute("aria-expanded",String(nextState));
+      chevron.className="fa-solid "+(nextState?"fa-chevron-up":"fa-chevron-down");
     });
 
-    btn.onclick = () => {
-      const isHidden = list.hasAttribute("hidden");
-      if(isHidden) list.removeAttribute("hidden");
-      else list.setAttribute("hidden", "");
-    };
+    items.forEach(scene=>{
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.className="tour-btn";
+      btn.dataset.id=scene.id;
 
-    group.append(btn, list);
+      const icon=document.createElement("i");
+      icon.className="fa-solid "+scene.icon;
+
+      const label=document.createElement("span");
+      label.textContent=scene.name;
+
+      btn.append(icon,label);
+      btn.addEventListener("click",()=>{
+        selectScene(scene.id);
+        toggleSidebar(false);
+      });
+      listBox.appendChild(btn);
+    });
+
+    group.append(toggleBtn,listBox);
     menu.appendChild(group);
   });
+
+  if(currentScene){
+    document.querySelectorAll(".tour-btn").forEach(btn=>{
+      btn.classList.toggle("active",btn.dataset.id===currentScene.id);
+    });
+  }
 }
 
-function renderMapPoints(){
-  const container = document.getElementById("map-points");
-  container.innerHTML = "";
-  scenes.forEach((scene, index) => {
-    const pt = document.createElement("button");
-    pt.type = "button";
-    pt.className = "map-point" + (scene.id === activeSceneId ? " active" : "");
-    pt.style.left = `${scene.x}%`;
-    pt.style.top = `${scene.y}%`;
-    pt.title = `${index + 1}. ${scene.name}`;
-    pt.setAttribute("aria-label", `${index + 1} ${scene.name}`);
-    pt.textContent = String(index + 1);
-    pt.onclick = e => {
-      e.stopPropagation();
-      selectScene(scene.id);
-    };
-    container.appendChild(pt);
+function createMap(){
+  const map=document.getElementById("map-points");
+  map.innerHTML="";
+
+  scenes.forEach((scene,index)=>{
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="map-point";
+    btn.textContent=index+1;
+    btn.title=scene.name;
+    btn.setAttribute("aria-label","เลือก "+scene.name);
+    btn.style.left=scene.x+"%";
+    btn.style.top=scene.y+"%";
+    btn.addEventListener("click",()=>selectScene(scene.id));
+    map.appendChild(btn);
   });
 }
 
-function selectScene(id){
-  const scene = scenes.find(s => s.id === id) || scenes[0];
-  activeSceneId = scene.id;
+function selectScene(sceneId){
+  const scene=scenes.find(s=>s.id===sceneId);
+  if(!scene)return;
 
-  document.getElementById("scene-title").textContent = scene.name;
-  const frame = document.getElementById("tour-frame");
-  const placeholder = document.getElementById("viewer-placeholder");
-  const src = getEmbedSrc(scene);
+  currentScene=scene;
+  const isOverview=scene.id==="overview";
 
-  if(src){
-    frame.src = src;
-    frame.style.display = "block";
-    placeholder.style.display = "none";
+  document.getElementById("scene-title").textContent=scene.name;
+  const infoCard=document.getElementById("infoCard");
+  infoCard.hidden=isOverview;
+
+  if(!isOverview){
+    document.getElementById("info-title").textContent=scene.name;
+    document.getElementById("info-description").textContent=scene.description;
+    document.getElementById("info-documents").textContent=scene.documents;
+    document.getElementById("info-steps").textContent=scene.steps;
+    document.getElementById("info-location").textContent=scene.location;
+    document.getElementById("info-contact").textContent=scene.contact;
+    document.getElementById("info-usage").textContent=scene.usage;
+    document.getElementById("info-users").textContent=scene.users;
+  }
+
+  const frame=document.getElementById("tour-frame");
+  const placeholder=document.getElementById("viewer-placeholder");
+
+  const customEmbed=scene.embedUrl && scene.embedUrl.trim();
+  const sceneIdVal=scene.thinglinkId && scene.thinglinkId.trim();
+
+  if(customEmbed || sceneIdVal){
+    const targetURL=customEmbed || ("https://www.thinglink.com/view/scene/"+encodeURIComponent(sceneIdVal));
+    if(frame.src!==targetURL)frame.src=targetURL;
+    frame.style.display="block";
+    placeholder.style.display="none";
   }else{
     frame.removeAttribute("src");
-    frame.style.display = "none";
-    placeholder.style.display = "flex";
+    frame.style.display="none";
+    placeholder.style.display="flex";
+    placeholder.querySelector("p").textContent=isOverview
+      ?'ใส่ ThingLink Scene ID ของภาพรวมเทศบาลเมืองศรีสะเกษในรายการ overview หรือกด "รายชื่อห้อง" เพื่อเลือกห้องที่ต้องการชม'
+      :"จุดนี้ยังไม่ได้กำหนด ThingLink Scene ID กรุณาใส่รหัส Scene จริงในตัวแปร thinglinkId ของรายการนี้";
   }
 
-  const infoCard = document.getElementById("infoCard");
-  if(scene.id === "overview"){
-    infoCard.hidden = true;
-  }else{
-    infoCard.hidden = false;
-    document.getElementById("info-title").textContent = `ข้อมูลและคู่มือ: ${scene.name}`;
-    document.getElementById("info-description").textContent = scene.description || "-";
-    document.getElementById("info-documents").textContent = scene.documents || "-";
-    document.getElementById("info-steps").textContent = scene.steps || "-";
-    document.getElementById("info-location").textContent = scene.location || "-";
-    document.getElementById("info-contact").textContent = scene.contact || "-";
-    document.getElementById("info-usage").textContent = scene.usage || "-";
-    document.getElementById("info-users").textContent = scene.users || "-";
-  }
-
-  renderMenu(document.getElementById("service-search").value);
-  renderMapPoints();
+  document.querySelectorAll(".tour-btn").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.id===sceneId);
+  });
+  document.querySelectorAll(".map-point").forEach((btn,index)=>{
+    btn.classList.toggle("active",scenes[index].id===sceneId);
+  });
 }
 
-function toggleSwapView(e){
-  if(e) e.stopPropagation();
-  const area = document.getElementById("viewerArea");
-  const swapped = area.classList.toggle("swapped");
-  const btn = document.getElementById("swapViewBtn");
-  btn.innerHTML = swapped
-    ? '<i class="fa-solid fa-down-left-and-up-right-to-center"></i> กลับจอ 360°'
-    : '<i class="fa-solid fa-up-right-and-down-left-from-center"></i> สลับจอ';
-}
-
-function handleMapClick(e){
-  if(e.target.closest(".map-point") || e.target.closest(".swap-btn")) return;
-  const area = document.getElementById("viewerArea");
-  if(!area.classList.contains("swapped")) toggleSwapView(e);
-}
-
-function handleMainClick(e){
-  const area = document.getElementById("viewerArea");
-  if(area.classList.contains("swapped")) toggleSwapView(e);
-}
-
-function changeFont(step){
-  fontStep = step === 0 ? 0 : Math.max(-1, Math.min(2, fontStep + step));
-  document.documentElement.style.setProperty("--font-scale", 1 + fontStep * 0.1);
-  document.getElementById("fontDecBtn").classList.toggle("active-font", fontStep === -1);
-  document.getElementById("fontResetBtn").classList.toggle("active-font", fontStep === 0);
-  document.getElementById("fontIncBtn").classList.toggle("active-font", fontStep > 0);
+function changeFont(direction){
+  fontIndex=direction===0?1:Math.max(0,Math.min(fontScales.length-1,fontIndex+direction));
+  document.documentElement.style.setProperty("--font-scale",String(fontScales[fontIndex]));
+  document.getElementById("fontDecBtn").classList.toggle("active-font",fontIndex<1);
+  document.getElementById("fontResetBtn").classList.toggle("active-font",fontIndex===1);
+  document.getElementById("fontIncBtn").classList.toggle("active-font",fontIndex>1);
 }
 
 function toggleContrast(){
-  const enabled = document.body.classList.toggle("high-contrast");
-  document.getElementById("contrastBtn").setAttribute("aria-pressed", String(enabled));
+  const enabled=document.body.classList.toggle("high-contrast");
+  const button=document.getElementById("contrastBtn");
+  button.setAttribute("aria-pressed",enabled);
+  button.innerHTML=enabled
+    ?'<i class="fa-solid fa-sun"></i> ปิดโหมดคมชัดสูง'
+    :'<i class="fa-solid fa-circle-half-stroke"></i> เพิ่มความคมชัด';
 }
 
-document.getElementById("service-search").addEventListener("input", e => renderMenu(e.target.value));
+document.getElementById("service-search").addEventListener("input",event=>{
+  createMenu(event.target.value);
+});
 
-renderMenu();
+createMenu();
+createMap();
 selectScene("overview");
 </script>
 </body>
