@@ -252,7 +252,7 @@ const scenes = [
     name:"ภาพรวม 360° เทศบาลเมืองศรีสะเกษ",
     description:"หน้าหลักสำหรับเริ่มต้นชมภาพรวม 360 องศาของเทศบาลเมืองศรีสะเกษ",
     documents:"",steps:"",location:"",contact:"",usage:"",users:"",
-    thinglinkId:"",
+    thinglinkId:"",embedUrl:"",
     x:50,y:12,icon:"fa-building-columns"
   },
   {
@@ -266,7 +266,7 @@ const scenes = [
     contact:"เคาน์เตอร์รับเรื่องกองสวัสดิการสังคม / สายตรงหน่วยงาน",
     usage:"ใช้รับคำร้อง ปรึกษาสิทธิสวัสดิการ และส่งมอบเอกสารประกอบการพิจารณา",
     users:"ประชาชนผู้ขอรับสวัสดิการ ผู้ดูแล และเจ้าหน้าที่กองสวัสดิการสังคม",
-    thinglinkId:"",
+    thinglinkId:"2188954801532830182",embedUrl:"",
     x:20,y:28,icon:"fa-hand-holding-heart"
   },
   {
@@ -280,7 +280,7 @@ const scenes = [
     contact:"ฝ่ายแผนและงบประมาณ / กองยุทธศาสตร์และงบประมาณ",
     usage:"ใช้ประสานงานด้านแผนพัฒนา โครงการ ข้อมูลสถิติ และหนังสือราชการที่เกี่ยวข้อง",
     users:"เจ้าหน้าที่เทศบาล หน่วยงานภาคีเครือข่าย และผู้ประสานงานโครงการ",
-    thinglinkId:"",
+    thinglinkId:"",embedUrl:"",
     x:42,y:28,icon:"fa-chess-knight"
   },
   {
@@ -294,7 +294,7 @@ const scenes = [
     contact:"สำนักปลัด / หน่วยบริหารจัดการห้องประชุม",
     usage:"ใช้จัดประชุมหน่วยงาน อบรม สัมมนา และเปิดระบบภาพ-เสียงตามระเบียบห้อง",
     users:"ผู้บริหาร ข้าราชการ พนักงานเทศบาล และวิทยากร/ผู้ได้รับอนุญาต",
-    thinglinkId:"",
+    thinglinkId:"",embedUrl:"",
     x:64,y:28,icon:"fa-people-group"
   },
   {
@@ -308,7 +308,7 @@ const scenes = [
     contact:"ฝ่ายกิจการสภาเทศบาลเมืองศรีสะเกษ",
     usage:"ใช้สำหรับการประชุมสภาเทศบาล การแถลงนโยบาย และพิธีการตามวาระ",
     users:"สมาชิกสภาเทศบาล คณะผู้บริหาร เลขานุการสภา และผู้ได้รับอนุญาต",
-    thinglinkId:"",
+    thinglinkId:"",embedUrl:"",
     x:84,y:28,icon:"fa-landmark"
   },
   {
@@ -322,7 +322,7 @@ const scenes = [
     contact:"เจ้าหน้าที่รับรองผู้บริหาร / สำนักปลัด",
     usage:"ใช้รับรองแขก คณะศึกษาดูงาน และหารือราชการแบบเป็นทางการ",
     users:"ผู้บริหารเทศบาล แขกผู้มีเกียรติ คณะผู้มาเยือน และเจ้าหน้าที่รับรอง",
-    thinglinkId:"",
+    thinglinkId:"",embedUrl:"",
     x:25,y:72,icon:"fa-couch"
   },
   {
@@ -336,7 +336,7 @@ const scenes = [
     contact:"งานป้องกันและบรรเทาสาธารณภัย / ศูนย์แจ้งเหตุเทศบาล",
     usage:"ใช้แจ้งเหตุฉุกเฉิน ประสานงานอุปกรณ์บรรเทาสาธารณภัย และขอคำแนะนำด้านความปลอดภัย",
     users:"ประชาชนผู้แจ้งเหตุ เจ้าหน้าที่ป้องกันและบรรเทาสาธารณภัย และหน่วยกู้ภัยที่เกี่ยวข้อง",
-    thinglinkId:"",
+    thinglinkId:"",embedUrl:"",
     x:52,y:72,icon:"fa-shield-halved"
   },
   {
@@ -350,7 +350,7 @@ const scenes = [
     contact:"จุดบริการทะเบียนราษฎร / ตึกถ่ายบัตร",
     usage:"ใช้ทำบัตรประจำตัวประชาชนใหม่ เปลี่ยนบัตร หรือตรวจสอบข้อมูลทะเบียนตามคิว",
     users:"ประชาชนผู้ขอทำบัตรประจำตัวประชาชน และเจ้าหน้าที่งานทะเบียน",
-    thinglinkId:"",
+    thinglinkId:"",embedUrl:"",
     x:78,y:72,icon:"fa-id-card"
   }
 ];
@@ -498,8 +498,11 @@ function selectScene(sceneId){
   const frame=document.getElementById("tour-frame");
   const placeholder=document.getElementById("viewer-placeholder");
 
-  if(scene.thinglinkId && scene.thinglinkId.trim()){
-    const targetURL="https://www.thinglink.com/view/scene/"+encodeURIComponent(scene.thinglinkId.trim());
+  const customEmbed=scene.embedUrl && scene.embedUrl.trim();
+  const sceneIdVal=scene.thinglinkId && scene.thinglinkId.trim();
+
+  if(customEmbed || sceneIdVal){
+    const targetURL=customEmbed || ("https://www.thinglink.com/view/scene/"+encodeURIComponent(sceneIdVal));
     if(frame.src!==targetURL)frame.src=targetURL;
     frame.style.display="block";
     placeholder.style.display="none";
