@@ -32,7 +32,7 @@ button,input{font-family:inherit}button{cursor:pointer}
 .section-heading p{color:var(--muted);margin:5px 0;font-size:calc(14px * var(--font-scale))}
 .menu-toggle-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--primary);background:var(--primary);color:#fff;padding:10px 16px;border-radius:11px;font-size:calc(14px * var(--font-scale));font-weight:600;box-shadow:0 4px 12px rgba(15,35,66,.15)}
 .menu-toggle-btn:hover,.menu-toggle-btn:focus-visible{background:var(--primary-dark);outline:2px solid var(--accent);outline-offset:2px}
-.swap-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--card);color:var(--primary-dark);padding:9px 13px;border-radius:10px;font-size:calc(13px * var(--font-scale));font-weight:600}
+.swap-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--card);color:var(--primary-dark);padding:8px 11px;border-radius:10px;font-size:calc(12.5px * var(--font-scale));font-weight:600}
 .swap-btn:hover,.swap-btn:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
 .ghost-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--bg);color:var(--primary-dark);padding:8px 13px;border-radius:10px;font-size:calc(13px * var(--font-scale));font-weight:500}
 .ghost-btn:hover{border-color:var(--primary);background:var(--primary-soft)}
@@ -59,13 +59,13 @@ button,input{font-family:inherit}button{cursor:pointer}
 .tour-btn:focus-visible{outline:3px solid var(--accent)}.tour-btn i{width:20px;text-align:center;color:var(--primary)}
 .tour-btn.active i{color:#c53030}
 .viewer-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;min-width:0}
-.viewer-header{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
-.viewer-header-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.viewer-header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.viewer-header{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+.viewer-header-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.viewer-header-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .viewer-header h3{font-size:calc(18px * var(--font-scale));margin:0;color:var(--primary-dark)}
 .active-pin-pill{display:inline-flex;align-items:center;gap:7px;background:var(--primary-dark);color:#fff;padding:5px 12px;border-radius:999px;font-size:calc(12px * var(--font-scale));font-weight:600}
 .active-pin-pill i{color:var(--accent)}
-.live-label{color:var(--primary);background:var(--primary-soft);padding:5px 12px;border-radius:20px;font-size:calc(11px * var(--font-scale));font-weight:600}
+.live-label{color:var(--primary);background:var(--primary-soft);padding:5px 11px;border-radius:20px;font-size:calc(11px * var(--font-scale));font-weight:600}
 .viewer-area{position:relative;width:100%;height:560px;background:radial-gradient(circle at 50% 35%,#1a365d,#0f2342);overflow:hidden}
 .main-stage{position:relative;width:100%;height:100%}
 #tour-frame{width:100%;height:100%;border:0;display:block}
@@ -73,21 +73,16 @@ button,input{font-family:inherit}button{cursor:pointer}
 .viewer-placeholder i{font-size:50px;color:var(--accent)}.viewer-placeholder strong{font-size:calc(18px * var(--font-scale))}.viewer-placeholder p{max-width:520px;color:#e3edf7;font-size:calc(13px * var(--font-scale));line-height:1.8;margin:0}
 .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(197,160,89,.18);border:1px solid rgba(197,160,89,.55);color:#f9e7b2;padding:5px 12px;border-radius:999px;font-size:calc(12px * var(--font-scale))}
 
-/* กรอบลอยแบบลากย้ายได้และย่อ-ขยายได้หลายระดับ (ขนาดเริ่มต้นเล็กลงไม่เด่นเกินไป) */
-.pip-box{position:absolute;top:14px;right:14px;width:176px;height:138px;z-index:5;border:1.5px solid rgba(255,255,255,.85);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:box-shadow .18s ease}
+/* กรอบเล็กสะอาด ไม่มีแถบปุ่มทับด้านบน แต่ลากย้ายที่ตัวกรอบได้ */
+.pip-box{position:absolute;top:14px;right:14px;width:176px;height:138px;z-index:5;border:1.5px solid rgba(255,255,255,.88);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:grab;touch-action:none;user-select:none}
+.pip-box:active{cursor:grabbing}
 .pip-box[data-size="micro"]{width:112px;height:86px}
 .pip-box[data-size="compact"]{width:176px;height:138px}
 .pip-box[data-size="normal"]{width:228px;height:180px}
 .pip-box[data-size="large"]{width:310px;height:242px}
 .pip-box.hidden-pip{display:none}
-.pip-toolbar{position:absolute;left:0;right:0;top:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:3px;padding:3px 5px;background:rgba(15,35,66,.78);cursor:grab;touch-action:none;user-select:none}
-.pip-toolbar:active{cursor:grabbing}
-.pip-drag-label{display:inline-flex;align-items:center;gap:3px;color:#fff;font-size:9px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
-.pip-actions{display:inline-flex;align-items:center;gap:2px;flex-shrink:0}
-.pip-ctrl{border:1px solid rgba(255,255,255,.4);background:rgba(15,35,66,.65);color:#fff;border-radius:4px;padding:1px 5px;font-size:9px;line-height:1.15}
-.pip-ctrl:hover{background:var(--accent);color:#0f2342;border-color:#fff}
 .pip-canvas{position:relative;width:100%;height:100%}
-.pip-canvas img{width:100%;height:100%;object-fit:cover;display:block}
+.pip-canvas img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .map-point{position:absolute;width:22px;height:22px;padding:0;border-radius:999px;border:1.5px solid #fff;background:var(--primary);color:#fff;font-size:9px;display:grid;place-items:center;transform:translate(-50%,-50%);z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .pip-box[data-size="micro"] .map-point{width:15px;height:15px;font-size:7px;border-width:1px}
 .pip-box[data-size="normal"] .map-point{width:26px;height:26px;font-size:11px}
@@ -99,7 +94,8 @@ button,input{font-family:inherit}button{cursor:pointer}
 .pip-restore-btn{position:absolute;right:12px;bottom:12px;z-index:8;border:1px solid rgba(255,255,255,.75);background:rgba(15,35,66,.88);color:#fff;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:500;display:none;align-items:center;gap:5px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .pip-restore-btn.visible{display:inline-flex}
 
-.viewer-area.map-expanded .main-stage{position:absolute;top:14px;right:14px;width:184px;height:134px;z-index:6;border:1.5px solid rgba(255,255,255,.85);border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.viewer-area.map-expanded .main-stage{position:absolute;top:14px;right:14px;width:184px;height:134px;z-index:6;border:1.5px solid rgba(255,255,255,.88);border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:grab;touch-action:none}
+.viewer-area.map-expanded .main-stage:active{cursor:grabbing}
 .viewer-area.map-expanded .main-stage[data-size="micro"]{width:116px;height:86px}
 .viewer-area.map-expanded .main-stage[data-size="compact"]{width:184px;height:134px}
 .viewer-area.map-expanded .main-stage[data-size="normal"]{width:225px;height:165px}
@@ -107,8 +103,7 @@ button,input{font-family:inherit}button{cursor:pointer}
 .viewer-area.map-expanded .main-stage.hidden-pip{display:none}
 .viewer-area.map-expanded .viewer-placeholder strong,.viewer-area.map-expanded .viewer-placeholder p,.viewer-area.map-expanded .hero-badge{display:none}
 .viewer-area.map-expanded .viewer-placeholder i{font-size:22px}
-.viewer-area.map-expanded .pip-box{top:0;left:0;right:0;bottom:0;width:100%;height:100%;border:0;border-radius:0;box-shadow:none;z-index:2}
-.viewer-area.map-expanded .pip-box .pip-toolbar{display:none}
+.viewer-area.map-expanded .pip-box{top:0;left:0;right:0;bottom:0;width:100%;height:100%;border:0;border-radius:0;box-shadow:none;z-index:2;cursor:default}
 .viewer-area.map-expanded .map-point{width:38px;height:38px;font-size:15px}
 .viewer-area.map-expanded .map-caption{font-size:13px;padding:10px 14px}
 
@@ -184,20 +179,15 @@ footer{background:var(--primary-dark);color:white;padding:28px 5%;text-align:cen
           <h3 id="scene-title">ภาพรวม 360° เทศบาลเมืองศรีสะเกษ</h3>
         </div>
         <div class="viewer-header-right">
+          <button type="button" class="swap-btn" onclick="stepPipSize(-1)" title="ย่อกรอบเล็ก"><i class="fa-solid fa-minus"></i> ย่อ</button>
+          <button type="button" class="swap-btn" onclick="stepPipSize(1)" title="ขยายกรอบเล็ก"><i class="fa-solid fa-plus"></i> ขยาย</button>
+          <button type="button" class="swap-btn" id="togglePipBtn" onclick="togglePipHidden()"><i class="fa-solid fa-eye-slash"></i> ซ่อน</button>
           <button type="button" class="swap-btn" id="swapLayoutBtn" onclick="toggleMapExpanded()" aria-pressed="false"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> ขยายแผนผังเต็มจอ</button>
           <span class="live-label"><i class="fa-solid fa-circle"></i> 360° TOUR</span>
         </div>
       </div>
       <div class="viewer-area" id="viewerArea">
-        <div class="main-stage" id="mainStage" data-size="compact">
-          <div class="pip-toolbar" id="stageToolbar" data-drag-target="stage">
-            <span class="pip-drag-label"><i class="fa-solid fa-arrows-up-down-left-right"></i> 360°</span>
-            <div class="pip-actions">
-              <button type="button" class="pip-ctrl" onclick="stepPipSize(-1)" title="ย่อ">-</button>
-              <button type="button" class="pip-ctrl" onclick="stepPipSize(1)" title="ขยาย">+</button>
-              <button type="button" class="pip-ctrl" onclick="togglePipHidden()" title="ซ่อน">×</button>
-            </div>
-          </div>
+        <div class="main-stage" id="mainStage" data-size="compact" data-drag-target="stage">
           <div class="viewer-placeholder" id="viewer-placeholder">
             <span class="hero-badge"><i class="fa-solid fa-house"></i> หน้าหลัก 360° เทศบาลเมืองศรีสะเกษ</span>
             <i class="fa-solid fa-panorama"></i>
@@ -206,16 +196,7 @@ footer{background:var(--primary-dark);color:white;padding:28px 5%;text-align:cen
           </div>
           <iframe id="tour-frame" title="ภาพทัวร์เสมือนจริง 360 องศา" allowfullscreen allow="fullscreen; gyroscope; accelerometer" loading="lazy" style="display:none"></iframe>
         </div>
-        <div class="pip-box" id="minimap" data-size="compact">
-          <div class="pip-toolbar" id="mapToolbar" data-drag-target="map">
-            <span class="pip-drag-label"><i class="fa-solid fa-arrows-up-down-left-right"></i> แผนผัง</span>
-            <div class="pip-actions">
-              <button type="button" class="pip-ctrl" onclick="stepPipSize(-1)" title="ย่อ">-</button>
-              <button type="button" class="pip-ctrl" onclick="stepPipSize(1)" title="ขยาย">+</button>
-              <button type="button" class="pip-ctrl" onclick="toggleMapExpanded()" title="สลับจอ"><i class="fa-solid fa-maximize"></i></button>
-              <button type="button" class="pip-ctrl" onclick="togglePipHidden()" title="ซ่อน">×</button>
-            </div>
-          </div>
+        <div class="pip-box" id="minimap" data-size="compact" data-drag-target="map">
           <div class="pip-canvas">
             <img src="assets/official-mep.jpg" alt="แผนผังตำแหน่งจุดบริการภายในอาคารสำนักงาน" onerror="this.style.display='none';document.getElementById('map-fallback').style.display='grid';">
             <div id="map-fallback" style="display:none;position:absolute;inset:0;place-items:center;text-align:center;background:var(--primary-soft);color:var(--primary);padding:10px;font-size:12px">กรุณาเพิ่มภาพแผนผัง<br>official-mep.jpg</div>
@@ -247,9 +228,8 @@ footer{background:var(--primary-dark);color:white;padding:28px 5%;text-align:cen
   <section class="map-section">
     <h3><i class="fa-solid fa-location-crosshairs"></i> วิธีใช้งานระบบ</h3>
     <div class="map-guide">
-      <span><i class="fa-solid fa-arrows-up-down-left-right"></i> ลากแถบด้านบนของกรอบเล็กเพื่อย้ายหนีจุดที่บัง</span>
-      <span><i class="fa-solid fa-minus"></i> กด - / + บนกรอบเล็กเพื่อย่อหรือขยาย</span>
-      <span><i class="fa-solid fa-eye-slash"></i> กด × บนกรอบเล็กเพื่อซ่อนและเรียกคืนได้</span>
+      <span><i class="fa-solid fa-arrows-up-down-left-right"></i> ลากที่กรอบเล็กเพื่อย้ายหนีจุดที่บัง</span>
+      <span><i class="fa-solid fa-minus"></i> กด ย่อ / ขยาย / ซ่อน ที่แถบด้านบน</span>
       <span><i class="fa-solid fa-up-right-and-down-left-from-center"></i> สลับแผนผังกับ 360° ได้เหมือนเดิม</span>
     </div>
     <p class="note">หมายเหตุ: ข้อมูลเอกสาร ขั้นตอน ตำแหน่ง เวลาทำการ ช่องทางติดต่อ และบุคลากรเป็นข้อมูลตัวอย่าง โปรดตรวจสอบกับหน่วยงานและแก้ไขให้ตรงกับการใช้งานจริงก่อนเผยแพร่</p>
@@ -300,12 +280,13 @@ function getActivePipEl(){
 }
 function applyPipState(){
   const area=document.getElementById("viewerArea"),expanded=area.classList.contains("map-expanded");
-  const stage=document.getElementById("mainStage"),map=document.getElementById("minimap"),restoreBtn=document.getElementById("pipRestoreBtn");
+  const stage=document.getElementById("mainStage"),map=document.getElementById("minimap"),restoreBtn=document.getElementById("pipRestoreBtn"),toggleBtn=document.getElementById("togglePipBtn");
   const sizeName=pipSizes[pipSizeIndex];
   stage.dataset.size=sizeName;map.dataset.size=sizeName;
   stage.classList.toggle("hidden-pip",expanded&&pipHidden);
   map.classList.toggle("hidden-pip",!expanded&&pipHidden);
   restoreBtn.classList.toggle("visible",pipHidden);
+  toggleBtn.innerHTML=pipHidden?'<i class="fa-solid fa-eye"></i> แสดง':'<i class="fa-solid fa-eye-slash"></i> ซ่อน';
 }
 function stepPipSize(delta){
   pipSizeIndex=Math.max(0,Math.min(pipSizes.length-1,pipSizeIndex+delta));
@@ -331,30 +312,34 @@ function toggleMapExpanded(forceState){
 }
 function initPipDragging(){
   const area=document.getElementById("viewerArea");
-  let dragEl=null,startX=0,startY=0,originLeft=0,originTop=0;
-  document.querySelectorAll(".pip-toolbar[data-drag-target]").forEach(bar=>{
-    bar.addEventListener("pointerdown",e=>{
-      if(e.target.closest("button"))return;
-      const targetType=bar.dataset.dragTarget,expanded=area.classList.contains("map-expanded");
+  let dragEl=null,startX=0,startY=0,originLeft=0,originTop=0,moved=false;
+  [document.getElementById("minimap"),document.getElementById("mainStage")].forEach(box=>{
+    box.addEventListener("pointerdown",e=>{
+      if(e.target.closest(".map-point"))return;
+      const targetType=box.dataset.dragTarget,expanded=area.classList.contains("map-expanded");
       if((targetType==="map"&&!expanded)||(targetType==="stage"&&expanded))return;
-      dragEl=targetType==="map"?document.getElementById("minimap"):document.getElementById("mainStage");
-      const areaRect=area.getBoundingClientRect(),elRect=dragEl.getBoundingClientRect();
+      dragEl=box;
+      const areaRect=area.getBoundingClientRect(),elRect=box.getBoundingClientRect();
       originLeft=elRect.left-areaRect.left;originTop=elRect.top-areaRect.top;
-      startX=e.clientX;startY=e.clientY;
-      dragEl.style.left=originLeft+"px";dragEl.style.top=originTop+"px";dragEl.style.right="auto";
-      bar.setPointerCapture(e.pointerId);
+      startX=e.clientX;startY=e.clientY;moved=false;
+      box.setPointerCapture(e.pointerId);
     });
-    bar.addEventListener("pointermove",e=>{
-      if(!dragEl)return;
+    box.addEventListener("pointermove",e=>{
+      if(!dragEl||dragEl!==box)return;
+      const dx=e.clientX-startX,dy=e.clientY-startY;
+      if(!moved&&Math.hypot(dx,dy)<6)return;
+      if(!moved){
+        moved=true;
+        box.style.left=originLeft+"px";box.style.top=originTop+"px";box.style.right="auto";
+      }
       const areaRect=area.getBoundingClientRect();
-      const maxLeft=Math.max(8,areaRect.width-dragEl.offsetWidth-8);
-      const maxTop=Math.max(8,areaRect.height-dragEl.offsetHeight-8);
-      const nextLeft=Math.max(8,Math.min(maxLeft,originLeft+(e.clientX-startX)));
-      const nextTop=Math.max(8,Math.min(maxTop,originTop+(e.clientY-startY)));
-      dragEl.style.left=nextLeft+"px";dragEl.style.top=nextTop+"px";
+      const maxLeft=Math.max(8,areaRect.width-box.offsetWidth-8);
+      const maxTop=Math.max(8,areaRect.height-box.offsetHeight-8);
+      box.style.left=Math.max(8,Math.min(maxLeft,originLeft+dx))+"px";
+      box.style.top=Math.max(8,Math.min(maxTop,originTop+dy))+"px";
     });
     const release=()=>{dragEl=null;};
-    bar.addEventListener("pointerup",release);bar.addEventListener("pointercancel",release);
+    box.addEventListener("pointerup",release);box.addEventListener("pointercancel",release);
   });
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){toggleSidebar(false);toggleMapExpanded(false);}});
