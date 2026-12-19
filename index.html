@@ -73,41 +73,40 @@ button,input{font-family:inherit}button{cursor:pointer}
 .viewer-placeholder i{font-size:50px;color:var(--accent)}.viewer-placeholder strong{font-size:calc(18px * var(--font-scale))}.viewer-placeholder p{max-width:520px;color:#e3edf7;font-size:calc(13px * var(--font-scale));line-height:1.8;margin:0}
 .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(197,160,89,.18);border:1px solid rgba(197,160,89,.55);color:#f9e7b2;padding:5px 12px;border-radius:999px;font-size:calc(12px * var(--font-scale))}
 
-/* กรอบลอยแบบลากย้ายได้และย่อ-ขยายได้หลายระดับ */
-.pip-box{position:absolute;top:15px;right:15px;width:248px;height:202px;z-index:5;border:2px solid #fff;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 6px 22px rgba(0,0,0,.32);transition:box-shadow .18s ease}
-.pip-box[data-size="micro"]{width:126px;height:96px}
-.pip-box[data-size="compact"]{width:184px;height:146px}
-.pip-box[data-size="normal"]{width:248px;height:202px}
-.pip-box[data-size="large"]{width:340px;height:268px}
+/* กรอบลอยแบบลากย้ายได้และย่อ-ขยายได้หลายระดับ (ขนาดเริ่มต้นเล็กลงไม่เด่นเกินไป) */
+.pip-box{position:absolute;top:14px;right:14px;width:176px;height:138px;z-index:5;border:1.5px solid rgba(255,255,255,.85);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:box-shadow .18s ease}
+.pip-box[data-size="micro"]{width:112px;height:86px}
+.pip-box[data-size="compact"]{width:176px;height:138px}
+.pip-box[data-size="normal"]{width:228px;height:180px}
+.pip-box[data-size="large"]{width:310px;height:242px}
 .pip-box.hidden-pip{display:none}
-.pip-toolbar{position:absolute;left:0;right:0;top:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 6px;background:linear-gradient(180deg,rgba(15,35,66,.88),rgba(15,35,66,.45));cursor:grab;touch-action:none;user-select:none}
+.pip-toolbar{position:absolute;left:0;right:0;top:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:3px;padding:3px 5px;background:rgba(15,35,66,.78);cursor:grab;touch-action:none;user-select:none}
 .pip-toolbar:active{cursor:grabbing}
-.pip-drag-label{display:inline-flex;align-items:center;gap:4px;color:#fff;font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pip-actions{display:inline-flex;align-items:center;gap:3px;flex-shrink:0}
-.pip-ctrl{border:1px solid rgba(255,255,255,.55);background:rgba(15,35,66,.82);color:#fff;border-radius:6px;padding:2px 6px;font-size:10px;line-height:1.2}
+.pip-drag-label{display:inline-flex;align-items:center;gap:3px;color:#fff;font-size:9px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
+.pip-actions{display:inline-flex;align-items:center;gap:2px;flex-shrink:0}
+.pip-ctrl{border:1px solid rgba(255,255,255,.4);background:rgba(15,35,66,.65);color:#fff;border-radius:4px;padding:1px 5px;font-size:9px;line-height:1.15}
 .pip-ctrl:hover{background:var(--accent);color:#0f2342;border-color:#fff}
 .pip-canvas{position:relative;width:100%;height:100%}
 .pip-canvas img{width:100%;height:100%;object-fit:cover;display:block}
-.pip-canvas iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}
-.map-point{position:absolute;width:28px;height:28px;padding:0;border-radius:999px;border:2px solid #fff;background:var(--primary);color:#fff;font-size:11px;display:grid;place-items:center;transform:translate(-50%,-50%);z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-.pip-box[data-size="micro"] .map-point{width:18px;height:18px;font-size:8px;border-width:1.5px}
-.pip-box[data-size="compact"] .map-point{width:23px;height:23px;font-size:10px}
-.map-point:hover,.map-point:focus-visible{background:var(--accent);color:#0f2342;outline:2px solid #fff;outline-offset:2px}
-.map-point.active{background:#c53030;transform:translate(-50%,-50%) scale(1.22);z-index:3}
-.map-caption{position:absolute;left:0;right:0;bottom:0;padding:5px 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:rgba(15,35,66,.84);color:#fff;font-size:10px;pointer-events:none}
-.pip-box[data-size="micro"] .map-caption{font-size:9px;padding:3px 6px}
-.map-selected-group{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pip-restore-btn{position:absolute;right:14px;bottom:14px;z-index:8;border:1px solid #fff;background:rgba(15,35,66,.92);color:#fff;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:600;display:none;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.map-point{position:absolute;width:22px;height:22px;padding:0;border-radius:999px;border:1.5px solid #fff;background:var(--primary);color:#fff;font-size:9px;display:grid;place-items:center;transform:translate(-50%,-50%);z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pip-box[data-size="micro"] .map-point{width:15px;height:15px;font-size:7px;border-width:1px}
+.pip-box[data-size="normal"] .map-point{width:26px;height:26px;font-size:11px}
+.map-point:hover,.map-point:focus-visible{background:var(--accent);color:#0f2342;outline:2px solid #fff;outline-offset:1px}
+.map-point.active{background:#c53030;transform:translate(-50%,-50%) scale(1.18);z-index:3}
+.map-caption{position:absolute;left:0;right:0;bottom:0;padding:3px 6px;display:flex;align-items:center;justify-content:space-between;gap:4px;background:rgba(15,35,66,.78);color:#fff;font-size:9px;pointer-events:none}
+.pip-box[data-size="micro"] .map-caption{font-size:8px;padding:2px 5px}
+.map-selected-group{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pip-restore-btn{position:absolute;right:12px;bottom:12px;z-index:8;border:1px solid rgba(255,255,255,.75);background:rgba(15,35,66,.88);color:#fff;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:500;display:none;align-items:center;gap:5px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .pip-restore-btn.visible{display:inline-flex}
 
-.viewer-area.map-expanded .main-stage{position:absolute;top:15px;right:15px;width:210px;height:155px;z-index:6;border:2px solid #fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.35)}
-.viewer-area.map-expanded .main-stage[data-size="micro"]{width:128px;height:94px}
-.viewer-area.map-expanded .main-stage[data-size="compact"]{width:172px;height:126px}
+.viewer-area.map-expanded .main-stage{position:absolute;top:14px;right:14px;width:184px;height:134px;z-index:6;border:1.5px solid rgba(255,255,255,.85);border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.viewer-area.map-expanded .main-stage[data-size="micro"]{width:116px;height:86px}
+.viewer-area.map-expanded .main-stage[data-size="compact"]{width:184px;height:134px}
 .viewer-area.map-expanded .main-stage[data-size="normal"]{width:225px;height:165px}
 .viewer-area.map-expanded .main-stage[data-size="large"]{width:310px;height:225px}
 .viewer-area.map-expanded .main-stage.hidden-pip{display:none}
 .viewer-area.map-expanded .viewer-placeholder strong,.viewer-area.map-expanded .viewer-placeholder p,.viewer-area.map-expanded .hero-badge{display:none}
-.viewer-area.map-expanded .viewer-placeholder i{font-size:24px}
+.viewer-area.map-expanded .viewer-placeholder i{font-size:22px}
 .viewer-area.map-expanded .pip-box{top:0;left:0;right:0;bottom:0;width:100%;height:100%;border:0;border-radius:0;box-shadow:none;z-index:2}
 .viewer-area.map-expanded .pip-box .pip-toolbar{display:none}
 .viewer-area.map-expanded .map-point{width:38px;height:38px;font-size:15px}
@@ -137,7 +136,7 @@ body.high-contrast .section-heading h2,body.high-contrast .info-card h3,body.hig
 footer{background:var(--primary-dark);color:white;padding:28px 5%;text-align:center;font-size:calc(13px * var(--font-scale));margin-top:40px;line-height:1.75}
 .footer-credits{max-width:960px;margin:10px auto 0;opacity:.92;font-size:calc(12.5px * var(--font-scale))}
 @media(max-width:850px){.viewer-area{height:480px}.info-sections{grid-template-columns:1fr}.info-block.wide{grid-column:auto}}
-@media(max-width:550px){.header-content{align-items:flex-start}.brand h1{font-size:calc(16px * var(--font-scale))}.header-label{display:none}.accessibility{justify-content:center}.accessibility button{padding:9px 11px}.section-heading h2{font-size:calc(20px * var(--font-scale))}.viewer-area{height:430px}.pip-box[data-size="normal"]{width:168px;height:138px}.container{width:94%}}
+@media(max-width:550px){.header-content{align-items:flex-start}.brand h1{font-size:calc(16px * var(--font-scale))}.header-label{display:none}.accessibility{justify-content:center}.accessibility button{padding:9px 11px}.section-heading h2{font-size:calc(20px * var(--font-scale))}.viewer-area{height:430px}.pip-box[data-size="compact"]{width:142px;height:112px}.container{width:94%}}
 </style>
 </head>
 <body>
@@ -185,15 +184,12 @@ footer{background:var(--primary-dark);color:white;padding:28px 5%;text-align:cen
           <h3 id="scene-title">ภาพรวม 360° เทศบาลเมืองศรีสะเกษ</h3>
         </div>
         <div class="viewer-header-right">
-          <button type="button" class="swap-btn" onclick="stepPipSize(-1)" title="ย่อกรอบเล็ก"><i class="fa-solid fa-minus"></i> ย่อ</button>
-          <button type="button" class="swap-btn" onclick="stepPipSize(1)" title="ขยายกรอบเล็ก"><i class="fa-solid fa-plus"></i> ขยาย</button>
-          <button type="button" class="swap-btn" id="togglePipBtn" onclick="togglePipHidden()"><i class="fa-solid fa-eye-slash"></i> ซ่อนกรอบเล็ก</button>
           <button type="button" class="swap-btn" id="swapLayoutBtn" onclick="toggleMapExpanded()" aria-pressed="false"><i class="fa-solid fa-up-right-and-down-left-from-center"></i> ขยายแผนผังเต็มจอ</button>
           <span class="live-label"><i class="fa-solid fa-circle"></i> 360° TOUR</span>
         </div>
       </div>
       <div class="viewer-area" id="viewerArea">
-        <div class="main-stage" id="mainStage" data-size="normal">
+        <div class="main-stage" id="mainStage" data-size="compact">
           <div class="pip-toolbar" id="stageToolbar" data-drag-target="stage">
             <span class="pip-drag-label"><i class="fa-solid fa-arrows-up-down-left-right"></i> 360°</span>
             <div class="pip-actions">
@@ -210,7 +206,7 @@ footer{background:var(--primary-dark);color:white;padding:28px 5%;text-align:cen
           </div>
           <iframe id="tour-frame" title="ภาพทัวร์เสมือนจริง 360 องศา" allowfullscreen allow="fullscreen; gyroscope; accelerometer" loading="lazy" style="display:none"></iframe>
         </div>
-        <div class="pip-box" id="minimap" data-size="normal">
+        <div class="pip-box" id="minimap" data-size="compact">
           <div class="pip-toolbar" id="mapToolbar" data-drag-target="map">
             <span class="pip-drag-label"><i class="fa-solid fa-arrows-up-down-left-right"></i> แผนผัง</span>
             <div class="pip-actions">
@@ -252,8 +248,8 @@ footer{background:var(--primary-dark);color:white;padding:28px 5%;text-align:cen
     <h3><i class="fa-solid fa-location-crosshairs"></i> วิธีใช้งานระบบ</h3>
     <div class="map-guide">
       <span><i class="fa-solid fa-arrows-up-down-left-right"></i> ลากแถบด้านบนของกรอบเล็กเพื่อย้ายหนีจุดที่บัง</span>
-      <span><i class="fa-solid fa-minus"></i> กด - / + เพื่อย่อหรือขยายกรอบเล็กหลายระดับ</span>
-      <span><i class="fa-solid fa-eye-slash"></i> ซ่อน/แสดงกรอบเล็กได้ตลอดเวลา</span>
+      <span><i class="fa-solid fa-minus"></i> กด - / + บนกรอบเล็กเพื่อย่อหรือขยาย</span>
+      <span><i class="fa-solid fa-eye-slash"></i> กด × บนกรอบเล็กเพื่อซ่อนและเรียกคืนได้</span>
       <span><i class="fa-solid fa-up-right-and-down-left-from-center"></i> สลับแผนผังกับ 360° ได้เหมือนเดิม</span>
     </div>
     <p class="note">หมายเหตุ: ข้อมูลเอกสาร ขั้นตอน ตำแหน่ง เวลาทำการ ช่องทางติดต่อ และบุคลากรเป็นข้อมูลตัวอย่าง โปรดตรวจสอบกับหน่วยงานและแก้ไขให้ตรงกับการใช้งานจริงก่อนเผยแพร่</p>
@@ -277,14 +273,13 @@ const scenes = [
   {id:"council-hall",category:"ห้องประชุมและรับรอง",name:"ห้องประชุมสภา",description:"ห้องประชุมสภาเทศบาล สำหรับการประชุมสภาและพิธีการสำคัญ",documents:"ระเบียบวาระหรือหนังสือเชิญประชุม\nบัตรประจำตัวหรือเอกสารยืนยันตัวตน",steps:"1. ลงทะเบียนเข้าพื้นที่ตามจุดที่กำหนด\n2. ปฏิบัติตามระเบียบของห้องประชุม\n3. เข้าประจำที่นั่งตามกำหนดการ",location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",contact:"ฝ่ายกิจการสภาเทศบาลเมืองศรีสะเกษ",usage:"ใช้สำหรับการประชุมสภาเทศบาล การแถลงนโยบาย และพิธีการตามวาระ",users:"สมาชิกสภาเทศบาล คณะผู้บริหาร เลขานุการสภา และผู้ได้รับอนุญาต",thinglinkId:"2188945008302752421",embedUrl:"",x:54,y:34,icon:"fa-landmark"},
   {id:"khun-phaen-hall",category:"ห้องประชุมและรับรอง",name:"ห้องขุนแผน",description:"ห้องประชุมสำหรับจัดประชุม หารือราชการ และกิจกรรมของหน่วยงาน",documents:"หนังสือขออนุญาตใช้สถานที่หรือกำหนดการประชุม\nรายชื่อผู้เข้าร่วม (ถ้ามี)",steps:"1. ตรวจสอบตารางการใช้ห้องกับเจ้าหน้าที่\n2. ยื่นคำขอหรือเอกสารยืนยัน\n3. เข้าใช้งานตามเวลาที่กำหนด",location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",contact:"สำนักปลัด / หน่วยบริหารจัดการห้องประชุม",usage:"ใช้จัดประชุมกลุ่มย่อย การอบรม หรือหารือราชการตามระเบียบห้อง",users:"ผู้บริหาร ข้าราชการ พนักงานเทศบาล และผู้ได้รับอนุญาต",thinglinkId:"",embedUrl:"",x:96.5,y:42,icon:"fa-chalkboard-user"},
   {id:"pirun-hall",category:"ห้องประชุมและรับรอง",name:"ห้องพิรุณ",description:"ห้องประชุมและรับรองสำหรับจัดประชุม วางแผนงาน และต้อนรับคณะทำงาน",documents:"หนังสือขออนุญาตใช้สถานที่หรือกำหนดการประชุม\nรายชื่อผู้เข้าร่วม (ถ้ามี)",steps:"1. ตรวจสอบตารางการใช้ห้องกับเจ้าหน้าที่\n2. ยื่นคำขอหรือเอกสารยืนยัน\n3. เข้าใช้งานตามเวลาที่กำหนด",location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",contact:"สำนักปลัด / หน่วยบริหารจัดการห้องประชุม",usage:"ใช้จัดประชุมหน่วยงาน หารือโครงการ หรือต้อนรับคณะทำงานตามระเบียบห้อง",users:"ผู้บริหาร ข้าราชการ พนักงานเทศบาล และผู้ได้รับอนุญาต",thinglinkId:"",embedUrl:"",x:7.5,y:32,icon:"fa-cloud-rain"},
-  {id:"reception-2",category:"ห้องประชุมและรับรอง",name:"ห้องรับรองชั้น 2",description:"ห้องรับรองแขก คณะผู้บริหาร และผู้มาติดต่อราชการบนชั้น 2",documents:"หนังสือแจ้งกำหนดการเข้าพบหรือนัดหมาย\nบัตรประจำตัวประชาชน",steps:"1. แจ้งนัดหมายกับเจ้าหน้าที่รับรอง\n2. ขึ้นไปยังชั้น 2 ตามคำแนะนำ\n3. รอรับการต้อนรับภายในห้องรับรอง",
-    location:"ตำแหน่ง: ชั้น 2 (แก้ไขตามอาคารจริง)\nเวลาบริการ: ระบุเวลาทำการจริง",contact:"เจ้าหน้าที่รับรองผู้บริหาร / สำนักปลัด",usage:"ใช้รับรองแขก คณะศึกษาดูงาน และหารือราชการแบบเป็นทางการ",users:"ผู้บริหารเทศบาล แขกผู้มีเกียรติ คณะผู้มาเยือน และเจ้าหน้าที่รับรอง",thinglinkId:"2188937322408444390",embedUrl:"",x:78,y:38,icon:"fa-couch"},
+  {id:"reception-2",category:"ห้องประชุมและรับรอง",name:"ห้องรับรองชั้น 2",description:"ห้องรับรองแขก คณะผู้บริหาร และผู้มาติดต่อราชการบนชั้น 2",documents:"หนังสือแจ้งกำหนดการเข้าพบหรือนัดหมาย\nบัตรประจำตัวประชาชน",steps:"1. แจ้งนัดหมายกับเจ้าหน้าที่รับรอง\n2. ขึ้นไปยังชั้น 2 ตามคำแนะนำ\n3. รอรับการต้อนรับภายในห้องรับรอง",location:"ตำแหน่ง: ชั้น 2 (แก้ไขตามอาคารจริง)\nเวลาบริการ: ระบุเวลาทำการจริง",contact:"เจ้าหน้าที่รับรองผู้บริหาร / สำนักปลัด",usage:"ใช้รับรองแขก คณะศึกษาดูงาน และหารือราชการแบบเป็นทางการ",users:"ผู้บริหารเทศบาล แขกผู้มีเกียรติ คณะผู้มาเยือน และเจ้าหน้าที่รับรอง",thinglinkId:"2188937322408444390",embedUrl:"",x:78,y:38,icon:"fa-couch"},
   {id:"prevention",category:"หน่วยงานและบริการประชาชน",name:"ป้องกัน",description:"หน่วยงานด้านการป้องกันและบรรเทาสาธารณภัย การแจ้งเหตุ และความปลอดภัย",documents:"รายละเอียดจุดเกิดเหตุหรือสถานที่\nภาพถ่ายประกอบ (ถ้ามี)\nเบอร์โทรศัพท์สำหรับติดต่อกลับ",steps:"1. แจ้งเหตุหรือขอรับคำปรึกษา\n2. ระบุพิกัดและรายละเอียดเบื้องต้น\n3. รอการประสานงานจากเจ้าหน้าที่",location:"ตำแหน่ง: แก้ไขตามอาคาร/ชั้นจริง\nเวลาบริการ: ระบุเวลาทำการจริง",contact:"งานป้องกันและบรรเทาสาธารณภัย / ศูนย์แจ้งเหตุเทศบาล",usage:"ใช้แจ้งเหตุฉุกเฉิน ประสานงานอุปกรณ์บรรเทาสาธารณภัย และขอคำแนะนำด้านความปลอดภัย",users:"ประชาชนผู้แจ้งเหตุ เจ้าหน้าที่ป้องกันและบรรเทาสาธารณภัย และหน่วยกู้ภัยที่เกี่ยวข้อง",thinglinkId:"2188944120112743077",embedUrl:"",x:25,y:37,icon:"fa-shield-halved"},
   {id:"id-card-building",category:"หน่วยงานและบริการประชาชน",name:"ตึกถ่ายบัตร",description:"จุดให้บริการด้านทะเบียนราษฎรและทำบัตรประจำตัวประชาชน",documents:"บัตรประจำตัวประชาชนใบเดิม (กรณีทำใหม่/เปลี่ยน)\nเอกสารประกอบตามกรณีที่เจ้าหน้าที่แจ้ง",steps:"1. รับบัตรคิวและตรวจสอบเอกสารเบื้องต้น\n2. ถ่ายภาพและบันทึกข้อมูลชีวภาพ\n3. ตรวจสอบความถูกต้องและรับบัตร",location:"ตำแหน่ง: ตึกถ่ายบัตร (แก้ไขตามผังจริง)\nเวลาบริการ: ระบุเวลาทำการจริง",contact:"จุดบริการทะเบียนราษฎร / ตึกถ่ายบัตร",usage:"ใช้ทำบัตรประจำตัวประชาชนใหม่ เปลี่ยนบัตร หรือตรวจสอบข้อมูลทะเบียนตามคิว",users:"ประชาชนผู้ขอทำบัตรประจำตัวประชาชน และเจ้าหน้าที่งานทะเบียน",thinglinkId:"2188923726509114021",embedUrl:"",x:89.5,y:54,icon:"fa-id-card"}
 ];
 
 const pinNumberById=Object.fromEntries(scenes.map((s,i)=>[s.id,i+1]));
-let currentScene=null,fontIndex=1,pipSizeIndex=2,pipHidden=false;
+let currentScene=null,fontIndex=1,pipSizeIndex=1,pipHidden=false;
 const fontScales=[0.9,1,1.12,1.24,1.35],pipSizes=["micro","compact","normal","large"],openCategories={};
 
 function setIconLabel(el,iconClass,text){
@@ -305,13 +300,12 @@ function getActivePipEl(){
 }
 function applyPipState(){
   const area=document.getElementById("viewerArea"),expanded=area.classList.contains("map-expanded");
-  const stage=document.getElementById("mainStage"),map=document.getElementById("minimap"),restoreBtn=document.getElementById("pipRestoreBtn"),toggleBtn=document.getElementById("togglePipBtn");
+  const stage=document.getElementById("mainStage"),map=document.getElementById("minimap"),restoreBtn=document.getElementById("pipRestoreBtn");
   const sizeName=pipSizes[pipSizeIndex];
   stage.dataset.size=sizeName;map.dataset.size=sizeName;
   stage.classList.toggle("hidden-pip",expanded&&pipHidden);
   map.classList.toggle("hidden-pip",!expanded&&pipHidden);
   restoreBtn.classList.toggle("visible",pipHidden);
-  toggleBtn.innerHTML=pipHidden?'<i class="fa-solid fa-eye"></i> แสดงกรอบเล็ก':'<i class="fa-solid fa-eye-slash"></i> ซ่อนกรอบเล็ก';
 }
 function stepPipSize(delta){
   pipSizeIndex=Math.max(0,Math.min(pipSizes.length-1,pipSizeIndex+delta));
